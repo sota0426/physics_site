@@ -730,33 +730,8 @@
         "origin": "syllabus"
       },
       {
-        "id": "part-2-chapter-4-section-1-lesson-16-D",
-        "label": "D",
-        "title": "気体のモル熱容量",
-        "sourceLesson": "熱力学第1法則と気体の状態変化",
-        "sourceGroup": 16,
-        "sourcePage": 6,
-        "goals": [
-          "気体が定積変化、定圧変化するときの比熱容量について理解する。",
-          "定積モル熱容量と定圧モル熱容量の関係について理解する。"
-        ],
-        "origin": "syllabus"
-      },
-      {
-        "id": "part-2-chapter-4-section-1-lesson-16-E",
-        "label": "E",
-        "title": "気体の状態変化のまとめ",
-        "sourceLesson": "熱力学第1法則と気体の状態変化",
-        "sourceGroup": 16,
-        "sourcePage": 6,
-        "goals": [
-          "気体の状態変化における状態方程式や熱力学第1法則について振り返る。"
-        ],
-        "origin": "syllabus"
-      },
-      {
         "id": "part-2-chapter-4-section-1-lesson-17-A",
-        "label": "A",
+        "label": "D",
         "title": "熱機関と熱効率",
         "sourceLesson": "熱力学第2法則と熱機関",
         "sourceGroup": 17,
@@ -768,29 +743,38 @@
         "origin": "syllabus"
       },
       {
-        "id": "part-2-chapter-4-section-1-lesson-17-B",
-        "label": "B",
-        "title": "熱力学第2法則と可逆変化、不可逆変化",
-        "sourceLesson": "熱力学第2法則と熱機関",
-        "sourceGroup": 17,
-        "sourcePage": 7,
+        "id": "part-2-chapter-4-section-1-lesson-16-D",
+        "label": "関連",
+        "title": "気体のモル比熱",
+        "sourceLesson": "関連トピック",
         "goals": [
-          "可逆変化と不可逆変化についてエントロピーと関連付けて理解する。"
+          "熱容量と比熱を復習し、気体では物質量を基準にする理由を理解する。",
+          "定積モル比熱と定圧モル比熱の違いを、熱力学第一法則から説明する。"
         ],
-        "origin": "syllabus"
+        "origin": "related"
       },
       {
         "id": "part-2-chapter-4-section-1-lesson-17-C",
-        "label": "C",
-        "title": "熱力学第2法則の別の表し方",
-        "sourceLesson": "熱力学第2法則と熱機関",
-        "sourceGroup": 17,
-        "sourcePage": 7,
+        "label": "関連",
+        "title": "カルノーサイクル",
+        "sourceLesson": "関連トピック",
         "goals": [
-          "熱力学第2法則がさまざまな表し方をできることを理解する。",
-          "代表的な熱機関のサイクルであるカルノーサイクルについて理解する。"
+          "等温変化と断熱変化を組み合わせたカルノーサイクルの四つの過程を理解する。",
+          "カルノー機関の熱効率が高温熱源と低温熱源の絶対温度だけで決まることを理解する。"
         ],
-        "origin": "syllabus"
+        "origin": "related"
+      },
+      {
+        "id": "part-2-chapter-4-section-1-related-entropy",
+        "label": "関連",
+        "title": "エントロピー",
+        "sourceLesson": "関連トピック",
+        "goals": [
+          "エントロピーを、エネルギーの広がりと熱が自然に進む向きを表す状態量として理解する。",
+          "可逆変化と不可逆変化を、全体のエントロピー変化から区別する。",
+          "カルノーサイクルが最大効率になる理由をエントロピーと結びつける。"
+        ],
+        "origin": "related"
       }
     ],
     "part-3-chapter-1-section-1": [

@@ -54,6 +54,17 @@ function SecondLawPanel(){
  </div>;
 }
 
+function ThermodynamicsJourney(){
+ const stages=[
+  ['1','分子の運動','分子の衝突が圧力をつくり、運動の激しさが温度になる'],
+  ['2','内部エネルギー','見えない分子が持つエネルギーを、気体全体で合計する'],
+  ['3','熱力学第一法則','熱と仕事を、同じエネルギーとして一つの式で数える'],
+  ['4','状態変化','熱・仕事・内部エネルギーの分かれ方を四つの変化で調べる'],
+  ['5','熱機関と熱効率','熱を繰り返し仕事へ変える仕組みと、その限界を考える']
+ ];
+ return <div className="heat-engine-finale-journey" aria-label="分子運動論から熱機関と熱効率までの流れ">{stages.map(([number,title,copy],index)=><React.Fragment key={number}><article><b>{number}</b><div><strong>{title}</strong><p>{copy}</p></div></article>{index<stages.length-1&&<span aria-hidden="true">→</span>}</React.Fragment>)}</div>;
+}
+
 export default function ThermodynamicsHeatEngineLesson(){
  const cycleTurns=[
   ['owl','まずは熱機関の話から始めよう。熱機関とは、高温の物体から熱を受け取り、その一部を仕事へ変える装置だ。蒸気機関や自動車のエンジンが代表例だな。'],
@@ -95,6 +106,18 @@ export default function ThermodynamicsHeatEngineLesson(){
   ['ryota','熱効率を上げるとは、捨てる熱をできるだけ減らし、受け取った熱から多くの仕事を取り出すことなんだね。'],
   ['owl','そうだ。ただし0にはできない。その限界の中で、どうすればより効率のよい熱機関を作れるかを考えるのが熱力学なんだ。']
  ];
+ const finaleTurns=[
+  ['ryota','最初は見えない分子の運動を考えていたのに、最後は巨大なエンジンの話になった。話が飛びすぎじゃない？'],
+  ['owl','逆だ。一つずつつながっている。分子の運動から圧力・温度・内部エネルギーを知り、熱と仕事を同じエネルギーとして数えた。だから最後に、その熱からどれだけ仕事を取り出せるかを考えられたんだ。'],
+  ['ryota','つまり熱力学は、熱がどう移動し、どう仕事へ変わり、どこまで変えられるかを追う学問なんだね。'],
+  ['owl','そうだ。しかも「できること」だけでなく「絶対にできないこと」まで教える。熱をすべて仕事へ変える熱機関は作れず、必ず低温側へ熱を捨てる必要がある。'],
+  ['ryota','じゃあ、実際に到達できる最高の熱効率はどこまでなの？'],
+  ['owl','その理論上の上限を、等温変化と断熱変化だけで考えたのがカルノーサイクルだ。同じ高温熱源と低温熱源の間では、どんな現実の熱機関もカルノー効率を超えられない。'],
+  ['ryota','熱機関が本編のゴールで、カルノーサイクルは「その最高記録をもっと知りたい人」の続きなんだ。'],
+  ['owl','その理解でいい。モル比熱は温め方の違いを、カルノーサイクルは最高効率を、エントロピーは熱が進む向きと損失を深掘りする。気になったものから関連トピックへ進め。'],
+  ['ryota','熱力学って、熱い・冷たいの話だと思っていたけど、最後はエネルギーの使い道を考える学問だったんだね。'],
+  ['owl','やっとまともなまとめができたな。身の回りのエンジンや冷蔵庫を見たら、熱がどこから入り、何が仕事になり、どこへ捨てられるか考えてみろ。授業の外でも熱力学は動いているぞ。']
+ ];
  return <section className="thermodynamics-first-law-lesson heat-engine-efficiency-lesson">
   <header className="first-law-intro"><span>HEAT ENGINE & EFFICIENCY</span><h2>熱を仕事へ変える「熱機関」を考える。</h2><p>熱機関のサイクルから熱効率をつくり、なぜ100％にできないのかを考える。</p></header>
   <section className="first-law-step alternate"><StepHeader number="1" kicker="WHAT IS A HEAT ENGINE?" title="熱機関は、熱の一部を仕事へ変える">一度きりではなく、何度も仕事を取り出せる装置を考える。</StepHeader><Dialogue turns={cycleTurns}/></section>
@@ -102,5 +125,6 @@ export default function ThermodynamicsHeatEngineLesson(){
   <section className="first-law-step alternate"><StepHeader number="3" kicker="THERMAL EFFICIENCY" title="受け取った熱の、どれだけを仕事にできたか">熱効率は、熱機関の性能を表す割合。</StepHeader><EfficiencyFlowVisual/><Dialogue turns={efficiencyTurns}/></section>
   <section className="first-law-step"><StepHeader number="4" kicker="THE SECOND LAW" title="熱効率を100％にはできない">第一法則だけでは分からない、熱現象の向きと限界を考える。</StepHeader><SecondLawPanel/><Dialogue turns={secondLawTurns}/></section>
   <div className="first-law-takeaway"><small>熱機関と熱効率の結論</small><MathFormula expression="\boxed{W_{\mathrm{net}}=Q_{\mathrm{in}}-Q_{\mathrm{out}}}" display/><MathFormula expression="\boxed{e=\frac{W_{\mathrm{net}}}{Q_{\mathrm{in}}}=1-\frac{Q_{\mathrm{out}}}{Q_{\mathrm{in}}}<1}" display/></div>
+  <section className="first-law-step alternate heat-engine-finale"><StepHeader number="5" kicker="THERMODYNAMICS FINALE" title="見えない分子から、熱機関の限界まで">熱力学で学んだことを一本の物語に戻し、関連トピックへの入口を見つける。</StepHeader><ThermodynamicsJourney/><Dialogue turns={finaleTurns}/></section>
  </section>;
 }

@@ -15,7 +15,7 @@ import Laws from './Laws';
 import {laws} from './laws-data';
 import TrigonometryGuide from './TrigonometryGuide';
 
-const fieldDefinitions=[{name:'力学',icon:Orbit,color:'#287e68',part:0},{name:'波動',icon:Waves,color:'#407f9f',part:2},{name:'熱力学',icon:Flame,color:'#bd7950',part:1},{name:'電磁気学',icon:Zap,color:'#9a8143',part:3},{name:'原子',icon:Atom,color:'#8c73a8',part:4}];
+const fieldDefinitions=[{name:'力学',icon:Orbit,color:'#287e68',part:0},{name:'熱力学',icon:Flame,color:'#bd7950',part:1},{name:'波動',icon:Waves,color:'#407f9f',part:2},{name:'電磁気学',icon:Zap,color:'#9a8143',part:3},{name:'原子',icon:Atom,color:'#8c73a8',part:4}];
 const groups=fieldDefinitions.map(field=>({...field,curriculum:curriculum.parts[field.part]}));
 const readNotes=()=>{try{return JSON.parse(localStorage.getItem('physics-notes')||'[]')}catch{return []}};
 function App(){const [route,setView]=useAppRoute();const view=route.view;const [field,setField]=useState(0),[modal,setModal]=useState(null),[answer,setAnswer]=useState(null),[reason,setReason]=useState(''),[reflection,setReflection]=useState(''),[checked,setChecked]=useState(false),[notes,setNotes]=useState(readNotes),[level,setLevel]=useState(1),[mobile,setMobile]=useState(false);const group=groups[field];
