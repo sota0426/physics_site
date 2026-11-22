@@ -1,0 +1,871 @@
+.wavefront-page{
+ overflow:hidden;
+ margin-top:28px;
+ border:1px solid #d5e6e9;
+ border-radius:28px;
+ background:#f8fcfc;
+ color:#294c59;
+ box-shadow:0 18px 50px rgba(35,78,91,.08);
+}
+
+.wavefront-hero{
+ padding:64px clamp(24px,7vw,88px);
+ background:linear-gradient(135deg,#315f72 0%,#3e829a 58%,#6aa9ba 100%);
+ color:#fff;
+}
+
+.wavefront-hero span,
+.wavefront-step-header span,
+.wavefront-lab>header>div:first-child>span,
+.refractive-index-board>header span{
+ display:block;
+ margin-bottom:7px;
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:.16em;
+}
+
+.wavefront-hero h2{
+ margin:0;
+ font-size:clamp(29px,4.7vw,52px);
+ line-height:1.2;
+ letter-spacing:.02em;
+}
+
+.wavefront-hero p{
+ margin:18px 0 0;
+ max-width:720px;
+ font-size:clamp(15px,2vw,20px);
+ font-weight:700;
+ line-height:1.8;
+ color:#eefbff;
+}
+
+.wavefront-history-hero{
+ position:relative;
+ overflow:hidden;
+ margin:0;
+ min-height:clamp(320px,48vw,610px);
+ background:#1f2c2d;
+}
+
+.wavefront-history-hero::after{
+ position:absolute;
+ inset:35% 0 0;
+ content:"";
+ background:linear-gradient(to bottom,transparent,rgba(12,24,25,.9));
+ pointer-events:none;
+}
+
+.wavefront-history-hero>img{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center;
+}
+
+.wavefront-history-hero figcaption{
+ position:absolute;
+ z-index:1;
+ right:clamp(20px,5vw,64px);
+ bottom:clamp(20px,5vw,54px);
+ left:clamp(20px,5vw,64px);
+ display:grid;
+ gap:7px;
+ max-width:760px;
+ color:#fff;
+ text-shadow:0 2px 14px rgba(0,0,0,.7);
+}
+
+.wavefront-history-hero small{
+ color:#f4bd6d;
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:.17em;
+}
+
+.wavefront-history-hero strong{
+ font-size:clamp(21px,3.2vw,38px);
+ line-height:1.4;
+}
+
+.wavefront-history-hero span{
+ font-size:clamp(13px,1.6vw,17px);
+ font-weight:700;
+ line-height:1.75;
+ color:#ecf5f4;
+}
+
+.refraction-everyday-hero{
+ display:grid;
+ grid-template-columns:minmax(0,1.5fr) minmax(260px,.75fr);
+ overflow:hidden;
+ max-width:980px;
+ margin:0 auto 38px;
+ border:1px solid #bcd8e3;
+ border-radius:24px;
+ background:#fff;
+ box-shadow:0 16px 36px rgba(41,82,95,.1);
+}
+
+.refraction-everyday-hero>img{
+ display:block;
+ width:100%;
+ height:100%;
+ min-height:330px;
+ object-fit:cover;
+}
+
+.refraction-everyday-hero figcaption{
+ display:grid;
+ align-content:center;
+ gap:10px;
+ padding:clamp(24px,4vw,42px);
+ background:linear-gradient(145deg,#f4fbfd,#e5f5fa);
+ color:#315f72;
+}
+
+.refraction-everyday-hero small{
+ color:#bd6929;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:.15em;
+}
+
+.refraction-everyday-hero strong{
+ font-size:clamp(21px,2.5vw,30px);
+ line-height:1.45;
+}
+
+.refraction-everyday-hero span{
+ color:#5a7681;
+ font-size:14px;
+ font-weight:700;
+ line-height:1.8;
+}
+
+.wavefront-step{
+ padding:70px clamp(18px,5vw,64px) 78px;
+}
+
+.wavefront-step.alternate{
+ background:#eef7f5;
+}
+
+.wavefront-step-header{
+ display:flex;
+ gap:20px;
+ align-items:flex-start;
+ max-width:980px;
+ margin:0 auto 30px;
+}
+
+.wavefront-step-header>b{
+ display:grid;
+ flex:0 0 54px;
+ width:54px;
+ height:54px;
+ place-items:center;
+ border-radius:50%;
+ background:#d47e2d;
+ color:#fff;
+ font-size:24px;
+ box-shadow:0 8px 18px rgba(212,126,45,.2);
+}
+
+.wavefront-step-header span{color:#b26827}
+.wavefront-step-header h3{
+ margin:0;
+ font-size:clamp(23px,3.1vw,35px);
+ line-height:1.35;
+ color:#254e5c;
+}
+
+.wavefront-step-header p{
+ margin:9px 0 0;
+ font-size:15px;
+ font-weight:700;
+ line-height:1.75;
+ color:#67808a;
+}
+
+.optics-research-flow{
+ overflow:hidden;
+ max-width:1080px;
+ margin:34px auto 0;
+ border:1px solid #c8dce3;
+ border-radius:24px;
+ background:#fff;
+ box-shadow:0 16px 36px rgba(41,82,95,.08);
+}
+
+.optics-research-flow>header{
+ padding:21px 25px;
+ background:#315f72;
+ color:#fff;
+}
+
+.optics-research-flow>header span{
+ display:block;
+ margin-bottom:5px;
+ color:#b8d9e4;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:.16em;
+}
+
+.optics-research-flow>header h4{
+ margin:0;
+ color:#fff;
+ font-size:19px;
+ line-height:1.5;
+}
+
+.optics-research-flow>div{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ align-items:center;
+ padding:24px 18px;
+}
+
+.optics-research-flow article{
+ display:grid;
+ grid-template-columns:48px minmax(150px,210px) minmax(0,1fr);
+ align-items:center;
+ gap:8px;
+ width:min(100%,760px);
+ min-width:0;
+ padding:16px 18px;
+ border:1px solid #d2e2e7;
+ border-radius:16px;
+ background:#f8fbfc;
+}
+
+.optics-research-flow article>b{
+ display:grid;
+ width:35px;
+ height:35px;
+ place-items:center;
+ border-radius:50%;
+ background:#d47e2d;
+ color:#fff;
+ font-size:13px;
+}
+
+.optics-research-flow article>strong{
+ color:#315f72;
+ font-size:13px;
+ line-height:1.5;
+}
+
+.optics-research-flow article>p{
+ margin:0;
+ color:#617b86;
+ font-size:11px;
+ font-weight:700;
+ line-height:1.7;
+}
+
+.optics-research-flow article.goal{
+ border-color:#e2a867;
+ background:#fff5e7;
+}
+
+.optics-research-flow article.goal>b{
+ width:auto;
+ padding:0 10px;
+ border-radius:18px;
+ background:#315f72;
+}
+
+.optics-research-flow>div>svg{
+ align-self:center;
+ color:#c57a32;
+ transform:rotate(90deg);
+}
+
+.wavefront-dialogue{
+ max-width:980px;
+ margin:0 auto 36px;
+}
+
+.wavefront-dialogue .concept-dialogue-turn>div p{
+ font-size:15px;
+ line-height:1.9;
+}
+
+.wavefront-lab,
+.refractive-index-board,
+.refraction-history{
+ overflow:hidden;
+ max-width:1080px;
+ margin:30px auto 0;
+ border:1px solid #c8dce3;
+ border-radius:24px;
+ background:#fff;
+ box-shadow:0 16px 36px rgba(41,82,95,.08);
+}
+
+.refraction-history>header{
+ padding:22px 26px;
+ background:#fff5e7;
+ border-bottom:1px solid #ead3ad;
+}
+
+.refraction-history>header span{
+ display:block;
+ margin-bottom:6px;
+ color:#b56828;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:.15em;
+}
+
+.refraction-history>header h4{
+ margin:0;
+ color:#5e472e;
+ font-size:19px;
+ line-height:1.55;
+}
+
+.refraction-history-grid{
+ display:grid;
+ grid-template-columns:minmax(0,1.3fr) minmax(320px,.9fr);
+ gap:24px;
+ padding:25px;
+}
+
+.refraction-illustration{
+ overflow:hidden;
+ border:1px solid #c8dde5;
+ border-radius:18px;
+ background:#f9fcfd;
+}
+
+.refraction-illustration svg{display:block;width:100%;height:auto}
+.refraction-illustration svg text{
+ fill:#315f72;
+ font:700 16px "Noto Sans JP",sans-serif;
+}
+
+.refraction-illustration svg .normal-label,
+.refraction-illustration svg .front-label,
+.refraction-illustration svg .ray-label{font-size:13px}
+.refraction-illustration svg .angle-label{font:italic 700 20px serif}
+.refraction-illustration svg .formula-label{font-size:12px}
+.refraction-illustration svg .formula-main{font:italic 700 17px serif}
+.refraction-illustration svg .incident-fronts line,
+.refraction-illustration svg .refracted-fronts line{
+ stroke:#438da8;
+ stroke-width:4;
+ stroke-linecap:round;
+}
+
+.refraction-illustration>p{
+ margin:0;
+ padding:15px 18px;
+ border-top:1px solid #c8dde5;
+ color:#4e6f7b;
+ font-size:13px;
+ font-weight:700;
+ line-height:1.75;
+}
+
+.snell-law-simple{
+ display:grid;
+ gap:10px;
+ padding:18px;
+ border-top:1px solid #c8dde5;
+ background:#eef7fa;
+}
+
+.snell-law-simple>strong{
+ color:#b56226;
+ font-size:15px;
+}
+
+.snell-law-simple .math-display{
+ margin:0;
+ color:#315f72;
+ font-size:clamp(20px,2.5vw,28px);
+}
+
+.snell-law-simple>div{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.snell-law-simple>div>span{
+ display:grid;
+ gap:3px;
+ padding:10px 12px;
+ border-radius:11px;
+ background:#fff;
+ color:#607b86;
+ font-size:11px;
+ font-weight:700;
+ line-height:1.55;
+}
+
+.snell-law-simple>div b{
+ color:#315f72;
+ font-size:12px;
+}
+
+.snell-law-simple>p{
+ margin:0;
+ color:#536f7a;
+ font-size:12px;
+ font-weight:700;
+ line-height:1.7;
+}
+
+.refraction-history ol{
+ display:grid;
+ gap:10px;
+ align-content:start;
+ margin:0;
+ padding:0;
+ list-style:none;
+}
+
+.refraction-history li{
+ display:flex;
+ gap:12px;
+ align-items:flex-start;
+ padding:14px;
+ margin-bottom: 20px;
+ border:1px solid #d4e3e8;
+ border-radius:14px;
+ background:#fff;
+}
+
+.refraction-history li>b{
+ display:grid;
+ flex:0 0 32px;
+ width:32px;
+ height:32px;
+ place-items:center;
+ border-radius:50%;
+ background:#d47e2d;
+ color:#fff;
+ font-size:14px;
+}
+
+.refraction-history li strong{
+ color:#315f72;
+ font-size:14px;
+}
+
+.refraction-history li p{
+ margin:5px 0 0;
+ color:#617b86;
+ font-size:12px;
+ font-weight:650;
+ line-height:1.65;
+}
+
+.refraction-history>footer{
+ display:block;
+ padding:21px 26px;
+ border-top:1px solid #d2e2e7;
+ background:#315f72;
+ color:#fff;
+}
+
+.refraction-history>footer .math-display{
+ margin:0;
+ color:#fff;
+ font-size:clamp(20px,3vw,30px);
+}
+
+.refraction-history>footer p{
+ margin:0;
+ font-size:13px;
+ font-weight:700;
+ line-height:1.7;
+ color:#e8f5f8;
+}
+
+.wavefront-lab>header{
+ display:flex;
+ gap:22px;
+ align-items:center;
+ justify-content:space-between;
+ padding:18px 22px;
+ background:#e8f2f6;
+ border-bottom:1px solid #cbdde4;
+}
+
+.wavefront-lab>header>div:first-child{
+ display:grid;
+ min-width:220px;
+}
+
+.wavefront-lab>header>div:first-child>span{
+ color:#4a8197;
+}
+
+.wavefront-lab>header>div:first-child>b{
+ font-size:15px;
+ line-height:1.55;
+ color:#295365;
+}
+
+.wavefront-controls{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ align-items:center;
+ justify-content:flex-end;
+}
+
+.wavefront-controls button,
+.boundary-toolbar select{
+ min-height:40px;
+ border:1px solid #acc9d5;
+ border-radius:11px;
+ background:#fff;
+ color:#315f72;
+ font:800 12px/1.2 inherit;
+}
+
+.wavefront-controls button{
+ display:inline-flex;
+ gap:7px;
+ align-items:center;
+ justify-content:center;
+ padding:8px 13px;
+ cursor:pointer;
+}
+
+.wavefront-controls button:hover{background:#f6fbfd}
+.particle-replay-button{
+ display:inline-flex;
+ gap:8px;
+ align-items:center;
+ justify-content:center;
+ min-width:144px;
+ min-height:42px;
+ padding:9px 16px;
+ border:1px solid #9fc2d0;
+ border-radius:12px;
+ background:#fff;
+ color:#315f72;
+ font:800 13px/1.2 inherit;
+ cursor:pointer;
+}
+
+.particle-replay-button:hover:not(:disabled){background:#f7fbfd}
+.particle-replay-button:disabled{cursor:default;opacity:.62}
+.wavefront-controls label{
+ display:flex;
+ gap:9px;
+ align-items:center;
+ min-height:40px;
+ font-size:12px;
+ font-weight:800;
+ white-space:nowrap;
+}
+
+.wavefront-controls input[type="range"]{width:100px;accent-color:#d47e2d}
+.wavefront-motion-canvas{display:block;width:100%;background:#f8fcfd}
+.wavefront-lab>footer{
+ padding:16px 22px 18px;
+ border-top:1px solid #d4e4e9;
+ background:#fff;
+ color:#516f7b;
+ font-size:13px;
+ font-weight:700;
+ line-height:1.75;
+}
+
+.particle-wave-lab>footer{
+ display:flex;
+ flex-wrap:wrap;
+ gap:4px 10px;
+ align-items:baseline;
+}
+
+.particle-wave-lab>footer strong{
+ color:#a94d2e;
+ font-weight:900;
+}
+
+.refractive-index-board>header{
+ display:flex;
+ gap:14px;
+ align-items:center;
+ padding:22px 26px;
+ background:#315f72;
+ color:#fff;
+}
+
+.refractive-index-board>header span{color:#b9d9e4}
+.refractive-index-board h4{
+ margin:0;
+ color:#fff;
+ font-size:19px;
+}
+
+.index-main{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ gap:28px;
+ align-items:center;
+ padding:34px 36px;
+ text-align:center;
+}
+
+.index-main>svg{color:#d47e2d}
+.index-main small{
+ display:block;
+ margin-bottom:8px;
+ font-size:12px;
+ font-weight:900;
+ color:#6d8690;
+}
+
+.index-kind{
+ display:block;
+ min-height:2.9em;
+ color:#2d6074;
+ font-size:14px;
+ line-height:1.45;
+}
+
+.index-main .math-display{margin:5px 0;font-size:clamp(32px,5vw,52px)}
+.index-main p{
+ margin:9px 0 0;
+ color:#587480;
+ font-size:13px;
+ font-weight:700;
+ line-height:1.65;
+}
+
+.index-examples{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:1px;
+ border-block:1px solid #d6e5e9;
+ background:#d6e5e9;
+}
+
+.index-examples span{
+ display:flex;
+ gap:10px;
+ align-items:center;
+ justify-content:center;
+ padding:17px 10px;
+ background:#f6fbfc;
+ font-size:14px;
+}
+
+.index-examples b{color:#315f72}
+.media-speed-lab{
+ border-block:1px solid #d1e2e7;
+ background:#f8fcfd;
+}
+
+.media-speed-toolbar{
+ display:flex;
+ gap:18px;
+ align-items:center;
+ justify-content:space-between;
+ padding:15px 20px;
+ background:#edf6f8;
+}
+
+.media-speed-toolbar>div:first-child{
+ display:grid;
+ gap:3px;
+}
+
+.media-speed-toolbar>div:first-child span{
+ color:#4a8197;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:.14em;
+}
+
+.media-speed-toolbar>div:first-child b{
+ color:#2c596a;
+ font-size:14px;
+ line-height:1.5;
+}
+
+.relative-index-pairs{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:1px;
+ background:#d1e2e7;
+ border-bottom:1px solid #d1e2e7;
+}
+
+.relative-index-pairs article{
+ display:grid;
+ gap:8px;
+ padding:18px 22px;
+ background:#fff;
+}
+
+.relative-index-pairs span{
+ color:#b56828;
+ font-size:12px;
+ font-weight:900;
+}
+
+.relative-index-pairs .math-display{
+ justify-content:flex-start;
+ margin:0;
+ font-size:clamp(18px,2.5vw,27px);
+}
+
+.relative-index-example{
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr);
+ gap:8px 22px;
+ align-items:center;
+ padding:22px 28px;
+ border-bottom:1px solid #d6e5e9;
+ background:#f2f8fa;
+}
+
+.relative-index-example>span{
+ color:#b56828;
+ font-size:13px;
+ font-weight:900;
+}
+
+.relative-index-example .math-display{
+ margin:0;
+ justify-self:start;
+ font-size:clamp(21px,3.2vw,34px);
+}
+
+.relative-index-example p{
+ grid-column:1/-1;
+ margin:0;
+ color:#587480;
+ font-size:13px;
+ font-weight:700;
+ line-height:1.7;
+}
+.refractive-index-board>footer{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ padding:19px 24px;
+ background:#fff7e9;
+ color:#684b25;
+ font-size:13px;
+ line-height:1.75;
+}
+
+.boundary-toolbar{
+ display:grid;
+ grid-template-columns:1fr minmax(240px,1.4fr) auto;
+ gap:18px;
+ align-items:center;
+ padding:15px 22px;
+ border-bottom:1px solid #d5e4e9;
+ background:#fbfdfd;
+}
+
+.boundary-toolbar label{
+ display:flex;
+ gap:10px;
+ align-items:center;
+ font-size:13px;
+ font-weight:800;
+ color:#476a78;
+}
+
+.boundary-toolbar select{padding:7px 11px}
+.boundary-toolbar input[type="range"]{flex:1;min-width:100px;accent-color:#d47e2d}
+.boundary-toolbar>div{
+ display:flex;
+ gap:8px;
+ align-items:baseline;
+ padding:7px 13px;
+ border-radius:11px;
+ background:#e8f2f6;
+ white-space:nowrap;
+}
+.boundary-toolbar>div span{font-size:11px;font-weight:800;color:#66838f}
+.boundary-toolbar>div b{font-size:18px;color:#2c6479}
+.boundary-laws{display:grid!important;grid-template-columns:1fr 1fr;gap:14px!important}
+.boundary-laws span{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.boundary-laws b{color:#b86a27;font-size:14px}
+
+.segmented{
+ display:flex;
+ padding:3px;
+ border-radius:12px;
+ background:#d5e5eb;
+}
+
+.segmented button{border:0!important;background:transparent!important}
+.segmented button.selected{background:#fff!important;color:#b86624;box-shadow:0 2px 8px rgba(43,85,100,.12)}
+
+.wavefront-takeaway{
+ display:flex;
+ gap:16px;
+ align-items:center;
+ margin:0;
+ padding:27px clamp(24px,6vw,72px);
+ background:#294f5d;
+ color:#fff;
+}
+
+.wavefront-takeaway>svg{flex:0 0 auto;color:#f0a354}
+.wavefront-takeaway div{display:grid;gap:4px}
+.wavefront-takeaway small{font-size:11px;font-weight:900;letter-spacing:.12em;color:#b8d7e0}
+.wavefront-takeaway strong{font-size:clamp(15px,2vw,20px);line-height:1.6}
+
+@media(max-width:760px){
+ .wavefront-hero{padding:46px 24px}
+ .wavefront-step{padding:52px 14px 58px}
+ .wavefront-step-header{gap:13px;padding:0 6px}
+ .wavefront-step-header>b{flex-basis:44px;width:44px;height:44px;font-size:20px}
+ .wavefront-lab>header{align-items:flex-start;flex-direction:column;padding:17px}
+ .wavefront-controls{width:100%;justify-content:flex-start}
+ .index-main{grid-template-columns:1fr;padding:28px 18px}
+ .index-main>svg{transform:rotate(90deg);margin:auto}
+ .index-kind{min-height:auto}
+ .index-examples{grid-template-columns:1fr 1fr}
+ .media-speed-toolbar{align-items:flex-start;flex-direction:column}
+ .media-speed-toolbar .wavefront-controls{justify-content:flex-start}
+ .relative-index-pairs{grid-template-columns:1fr}
+ .relative-index-example{grid-template-columns:1fr;padding:20px 18px}
+ .relative-index-example p{grid-column:auto}
+ .boundary-toolbar{grid-template-columns:1fr;padding:14px 17px}
+ .boundary-toolbar label{flex-wrap:wrap}
+ .boundary-laws{grid-template-columns:1fr}
+ .wavefront-lab>footer{padding:15px 17px;font-size:12px}
+ .wavefront-dialogue .concept-dialogue-turn>div p{font-size:14px}
+ .refraction-history-grid{grid-template-columns:1fr;padding:15px}
+ .refraction-history>footer{grid-template-columns:1fr;padding:19px}
+ .snell-law-simple>div{grid-template-columns:1fr}
+ .wavefront-history-hero{min-height:420px}
+ .wavefront-history-hero>img{object-position:58% center}
+ .refraction-everyday-hero{grid-template-columns:1fr}
+ .refraction-everyday-hero>img{min-height:0;aspect-ratio:16/9}
+ .refraction-everyday-hero figcaption{padding:22px 20px}
+ .optics-research-flow>div{padding:18px}
+ .optics-research-flow article{grid-template-columns:42px minmax(0,1fr);padding:17px}
+ .optics-research-flow article>p{grid-column:2}
+ .optics-research-flow article>strong{font-size:14px}
+ .optics-research-flow article>p{font-size:12px}
+}
+
+@media(max-width:460px){
+ .wavefront-step-header h3{font-size:22px}
+ .wavefront-controls input[type="range"]{width:82px}
+ .index-examples span{font-size:12px}
+ .wavefront-takeaway{align-items:flex-start}
+}

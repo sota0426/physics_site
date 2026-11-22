@@ -75,13 +75,13 @@ export function expressionToLatex(expression){
   .replace(/([A-Za-z])⃗([A-Z])/g,'\\vec{$1}_{$2}')
   .replace(/([A-Za-z])⃗([぀-ヿ㐀-鿿]+)/g,'\\vec{$1}_{\\mathrm{$2}}')
   .replace(/([A-Za-z])⃗/g,'\\vec{$1}')
-  .replace(/\bsin\b/g,'\\sin ')
-  .replace(/\bcos\b/g,'\\cos ')
-  .replace(/\btan\b/g,'\\tan ');
+  .replace(/(?<!\\)\bsin\b/g,'\\sin ')
+  .replace(/(?<!\\)\bcos\b/g,'\\cos ')
+  .replace(/(?<!\\)\btan\b/g,'\\tan ');
  const output=[];
  for(let i=0;i<source.length;){
   if(source[i]==='\\'){
-   const match=source.slice(i).match(/^\\(?:vec|mathrm)\{[^}]+\}(?:_\{[^}]+\})?|^\\(?:sin|cos|tan)\s?|^\\(?:frac|dfrac|tfrac|text|bar|overline|sqrt|left|right|cdot|mathrm)/);
+   const match=source.slice(i).match(/^\\(?:vec|mathrm|text)\{[^}]+\}(?:_\{[^}]+\})?|^\\(?:sin|cos|tan)\s?|^\\(?:frac|dfrac|tfrac|underbrace|bar|overline|sqrt|left|right|cdot|mathrm)/);
    if(match){output.push(match[0]);i+=match[0].length;continue;}
   }
   if(subscript[source[i]]){
