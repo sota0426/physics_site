@@ -1,0 +1,71 @@
+.huygens-page{overflow:hidden;margin-top:28px;border:1px solid #d5e6e9;border-radius:28px;background:#f9fcfc;color:#294c59;box-shadow:0 18px 50px rgba(35,78,91,.08)}
+.huygens-hero{padding:64px clamp(24px,7vw,88px);background:radial-gradient(circle at 82% 26%,rgba(255,255,255,.17) 0 3%,transparent 3.3% 8%,rgba(255,255,255,.1) 8.3% 8.8%,transparent 9%),linear-gradient(135deg,#315f72,#3e829a 58%,#6aa9ba);color:#fff}
+.huygens-hero span,.huygens-step-header span,.huygens-lab>header span{display:block;margin-bottom:7px;font-size:11px;font-weight:900;letter-spacing:.16em}
+.huygens-hero h2{margin:0;font-size:clamp(30px,4.7vw,52px);line-height:1.25;letter-spacing:.02em}
+.huygens-hero p{max-width:760px;margin:18px 0 0;color:#eefbff;font-size:clamp(15px,2vw,20px);font-weight:700;line-height:1.8}
+.huygens-step{padding:70px clamp(18px,5vw,64px) 78px}.huygens-step.alternate{background:#eef7f5}
+.huygens-step-header{display:flex;gap:20px;align-items:flex-start;max-width:980px;margin:0 auto 30px}.huygens-step-header>b{display:grid;flex:0 0 54px;width:54px;height:54px;place-items:center;border-radius:50%;background:#d47e2d;color:#fff;font-size:24px;box-shadow:0 8px 18px rgba(212,126,45,.2)}
+.huygens-step-header span{color:#b26827}.huygens-step-header h3{margin:0;color:#254e5c;font-size:clamp(23px,3.1vw,35px);line-height:1.35}.huygens-step-header p{margin:9px 0 0;color:#67808a;font-size:15px;font-weight:700;line-height:1.75}
+.huygens-dialogue{max-width:980px;margin-right:auto;margin-left:auto}
+.huygens-lab{overflow:hidden;max-width:1080px;margin:0 auto 38px;border:2px solid #bcd8e3;border-radius:24px;background:#fff;box-shadow:0 16px 36px rgba(41,82,95,.1)}.huygens-lab>header{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid #cfe0e6;background:#eaf4fa}.huygens-lab>header span{color:#6683a8}.huygens-lab>header b{display:block;color:#315f72;font-size:17px;line-height:1.5}.huygens-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.huygens-controls button{display:inline-flex;gap:7px;align-items:center;justify-content:center;min-height:45px;padding:9px 15px;border:1px solid #b7d1dd;border-radius:13px;background:#fff;color:#315f72;font:800 13px "Noto Sans JP",sans-serif;cursor:pointer}.huygens-controls button:hover{border-color:#d87928}.huygens-segmented{display:flex;padding:4px;border-radius:14px;background:#dbe9ef}.huygens-segmented button{min-height:37px;border:0;background:transparent}.huygens-segmented button.active{background:#fff;color:#b85f1f;box-shadow:0 3px 9px rgba(49,95,114,.13)}
+.huygens-canvas{display:block;width:100%;height:auto;background:#f6fbfc}.huygens-lab>footer{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;padding:16px 20px;border-top:1px solid #d1e2e8;background:#f9fcfd;color:#526f7b;font-size:12px;font-weight:800}.huygens-lab>footer span{display:flex;gap:8px;align-items:center}.source-dot{width:11px;height:11px;border-radius:50%;background:#d87928}.wavelet-ring{width:15px;height:15px;border:2px solid rgba(58,142,168,.55);border-radius:50%}.envelope-line{width:20px;height:0;border-top:4px solid #d87928}
+.huygens-formula{display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr) auto minmax(180px,1.2fr);gap:14px;align-items:stretch;max-width:900px;margin:0 auto 38px}.huygens-formula>div{display:grid;place-items:center;padding:22px 16px;border:1px solid #cadde3;border-radius:20px;background:#fff}.huygens-formula>span{align-self:center;color:#b86825;font-size:30px;font-weight:900}.huygens-formula small{color:#687f88;font-size:12px;font-weight:900}.huygens-formula .katex-display{margin:10px 0 0;font-size:1.5em}.huygens-formula .result{border-color:#e4a25f;background:#fff8ed}.huygens-formula .result .katex{color:#a95a20}
+.huygens-connections{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:980px;margin:38px auto 0}.huygens-connections article{display:grid;grid-template-columns:auto 1fr;gap:9px 12px;align-items:center;padding:22px;border:1px solid #cbdde3;border-radius:20px;background:#fff}.huygens-connections svg{color:#d87928}.huygens-connections strong{color:#315f72;font-size:17px}.huygens-connections p{grid-column:1/-1;margin:0;color:#617b85;font-size:13px;font-weight:700;line-height:1.8}
+.backward-wave-note{display:grid;grid-template-columns:minmax(330px,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;max-width:1040px;margin:38px auto 0;padding:28px;border:2px solid #e0a15f;border-radius:24px;background:#fffaf1;box-shadow:0 16px 34px rgba(111,71,31,.08)}.backward-wave-note>div:last-child>span{color:#b86122;font-size:11px;font-weight:900;letter-spacing:.14em}.backward-wave-note h4{margin:8px 0 13px;color:#70451e;font-size:clamp(20px,2.4vw,28px);line-height:1.45}.backward-wave-note p{margin:10px 0 0;color:#6e6357;font-size:14px;font-weight:700;line-height:1.9}.backward-wave-note p strong{color:#a4551e}.backward-wave-sketch{position:relative;overflow:hidden;min-height:290px;border:1px solid #d8e3e4;border-radius:20px;background:#f8fcfd}.backward-wave-sketch .old-front{position:absolute;top:30px;bottom:30px;left:50%;width:4px;background:#2f7892;color:transparent}.backward-wave-sketch .old-front::before{position:absolute;top:-3px;left:50%;width:9px;height:9px;border-radius:50%;background:#d87928;content:"";box-shadow:0 56px #d87928,0 112px #d87928,0 168px #d87928,0 224px #d87928}.backward-wave-sketch .wavelet{position:absolute;left:50%;width:120px;height:120px;transform:translate(-50%,-50%);border:2px solid rgba(58,142,168,.28);border-radius:50%}.backward-wave-sketch .one{top:76px}.backward-wave-sketch .two{top:145px}.backward-wave-sketch .three{top:214px}.backward-wave-sketch b{position:absolute;top:31px;bottom:31px;width:0;border-left:4px solid;font-size:12px;writing-mode:vertical-rl}.backward-wave-sketch .forward-front{right:calc(50% - 62px);border-color:#d87928;color:#a9581c}.backward-wave-sketch .backward-front{left:calc(50% - 62px);border-color:#a8b8be;border-left-style:dashed;color:#778b93}.backward-wave-sketch em{position:absolute;right:20px;bottom:13px;color:#315f72;font-size:12px;font-style:normal;font-weight:900}
+.huygens-application-lab{overflow:hidden;max-width:1080px;margin:38px auto 0;border:2px solid #bcd8e3;border-radius:24px;background:#fff;box-shadow:0 16px 36px rgba(41,82,95,.1)}.huygens-application-lab>header{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid #cfe0e6;background:#eaf4fa}.huygens-application-lab>header span{display:block;margin-bottom:7px;color:#6683a8;font-size:11px;font-weight:900;letter-spacing:.16em}.huygens-application-lab>header b{color:#315f72;font-size:17px}.application-tabs button{min-width:68px}.diffraction-width-tabs button{min-width:92px}.huygens-application-canvas{display:block;width:100%;height:auto;background:#f8fcfd}
+.huygens-subsection-heading{max-width:980px;margin:62px auto 20px;padding-left:20px;border-left:5px solid #d87928}.huygens-subsection-heading span{color:#b86122;font-size:11px;font-weight:900;letter-spacing:.15em}.huygens-subsection-heading h4{margin:7px 0 8px;color:#254e5c;font-size:clamp(21px,2.7vw,30px);line-height:1.4}.huygens-subsection-heading p{margin:0;color:#627c86;font-size:14px;font-weight:700;line-height:1.8}.diffraction-application-lab{margin-top:20px}
+.huygens-theory-levels{display:grid;gap:14px;max-width:980px;margin:35px auto}.huygens-theory-levels article{display:grid;grid-template-columns:58px minmax(0,1fr);gap:18px;align-items:center;padding:22px 24px;border:1px solid #c8dce3;border-radius:20px;background:#fff;box-shadow:0 8px 20px rgba(41,82,95,.06)}.huygens-theory-levels article>b{display:grid;width:52px;height:52px;place-items:center;border-radius:50%;background:#315f72;color:#fff;font-size:22px}.huygens-theory-levels article:nth-child(2)>b{background:#d87928}.huygens-theory-levels article:nth-child(3)>b{background:#788e97}.huygens-theory-levels span{color:#b86122;font-size:11px;font-weight:900;letter-spacing:.1em}.huygens-theory-levels h4{margin:5px 0;color:#294f5d;font-size:20px}.huygens-theory-levels p{margin:0;color:#617a84;font-size:14px;font-weight:700;line-height:1.8}
+.huygens-takeaway{display:flex;gap:16px;align-items:center;padding:31px clamp(22px,5vw,64px);background:#315f72;color:#fff}.huygens-takeaway svg{flex:0 0 auto;color:#f1ad62}.huygens-takeaway small{display:block;margin-bottom:5px;color:#b9dce7;font-size:10px;font-weight:900;letter-spacing:.15em}.huygens-takeaway strong{font-size:clamp(16px,2.2vw,23px);line-height:1.6}
+@media(max-width:820px){.huygens-lab>header,.huygens-application-lab>header{align-items:flex-start;flex-direction:column}.huygens-controls{justify-content:flex-start}.huygens-formula{grid-template-columns:1fr}.huygens-formula>span{justify-self:center}.huygens-connections{grid-template-columns:1fr}.backward-wave-note{grid-template-columns:1fr}}
+@media(max-width:560px){.huygens-step{padding:48px 14px 55px}.huygens-step-header{gap:12px}.huygens-step-header>b{flex-basis:44px;width:44px;height:44px;font-size:20px}.huygens-controls{width:100%}.huygens-controls>button{flex:1}.huygens-segmented{width:100%}.huygens-segmented button{flex:1}.huygens-lab>footer{align-items:flex-start;flex-direction:column}.huygens-hero{padding:48px 22px}.huygens-theory-levels article{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:18px 15px}.huygens-theory-levels article>b{width:42px;height:42px;font-size:18px}}
+.huygens-diffraction-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 14px clamp(12px, 3vw, 24px);
+  color: #315f72;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.huygens-diffraction-legend :is(.diffraction-crest, .diffraction-trough) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.huygens-diffraction-legend :is(.diffraction-crest, .diffraction-trough)::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  background: #d54d0b;
+}
+.huygens-diffraction-legend .diffraction-trough::before { background: #0f639f; }
+.huygens-diffraction-caption {
+  margin: 0;
+  padding: 14px clamp(12px, 3vw, 24px);
+  color: #315f72;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.diffraction-application-lab .huygens-controls button { white-space: nowrap; }
+.huygens-slit-path-comparison {
+  max-width: 820px;
+  margin: 24px auto 0;
+}
+.huygens-slit-path-comparison img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #cfe0e6;
+  border-radius: 16px;
+}
+.huygens-slit-path-comparison figcaption {
+  margin-top: 10px;
+  color: #315f72;
+  font-size: 14px;
+  line-height: 1.7;
+}

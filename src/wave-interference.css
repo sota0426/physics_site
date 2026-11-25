@@ -1,0 +1,220 @@
+.interference-page .huygens-step > :is(h3, h4, p) {
+  max-width: 980px;
+  margin-inline: auto;
+}
+.interference-page .huygens-step > h3 {
+  margin-top: 0;
+  font-size: clamp(23px, 3.1vw, 35px);
+}
+.interference-page .huygens-step > h4 { font-size: 21px; }
+.interference-page .huygens-step > p { line-height: 1.8; }
+
+.interference-lab {
+  max-width: 1060px;
+  margin: 24px auto;
+  padding: clamp(12px, 3vw, 28px);
+  border: 1px solid #bcd8e3;
+  border-radius: 24px;
+  background: white;
+}
+.wave-phase-controls, .interference-dials, .interference-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.wave-phase-controls button {
+  border: 1px solid #b7d1dd;
+  border-radius: 12px;
+  background: #edf6f8;
+  color: #245467;
+  padding: 9px 14px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wave-phase-controls button:hover { background: #dbedf4; }
+.wave-phase-controls button[aria-pressed="true"] {
+  border-color: #13758f;
+  background: #d5eaf0;
+  color: #164556;
+}
+.interference-point-label { margin: 12px 0 6px; font-weight: 700; }
+.interference-point-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  margin: 0 0 14px;
+}
+.interference-point-options button { text-align: center; }
+.interference-loci-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin: 14px 0 12px;
+}
+.interference-loci-settings label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.interference-loci-settings select {
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid #b7d1dd;
+  border-radius: 8px;
+  background: #f4fafb;
+  color: #245467;
+  font: inherit;
+}
+.interference-loci-visibility {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 8px 14px;
+  border-top: 1px solid #d9e7ec;
+  padding-top: 12px;
+  margin-bottom: 8px;
+}
+.interference-loci-visibility .interference-check {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #d6e7ec;
+  border-radius: 8px;
+  background: #f4fafb;
+  cursor: pointer;
+}
+.interference-check input {
+  margin: 0;
+  accent-color: #315f72;
+}
+.interference-map-panel {
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+}
+.interference-reading {
+  display: grid;
+  grid-template-columns: clamp(170px, 30%, 290px) minmax(0, 1fr);
+  gap: clamp(12px, 3vw, 34px);
+  align-items: center;
+  margin: 12px auto 0;
+}
+.interference-paired .interference-map-panel { max-width: 760px; }
+.interference-reading .interference-dials { margin: 0; }
+.interference-reading .interference-dial { text-align: center; }
+.interference-reading .interference-plot { min-width: 0; max-width: none; margin: 0; }
+.interference-paired .interference-measure { margin-top: 12px; }
+.interference-legend { justify-content: center; padding: 8px 0; color: #315f72; font-size: 13px; }
+.interference-legend span, .interference-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.interference-legend i { width: 20px; border-top: 2px solid #13758f; }
+.interference-legend .trough { border-top-style: dashed; }
+.interference-legend .weak-locus,
+.interference-check .weak-locus,
+.interference-check .strong-locus {
+  flex: 0 0 22px;
+  border-top: 2.5px dashed #946519;
+}
+.interference-check .strong-locus { border-top: 2.5px solid #693d92; }
+.interference-legend .leading {
+  height: 12px;
+  border: 1px solid #d4e8ed;
+  border-radius: 3px;
+  background: #e6f1f4;
+}
+.interference-legend .overlap {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: #693d92;
+}
+.interference-map, .interference-plot canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.interference-map {
+  background: #f4fafb;
+  border-radius: 12px;
+}
+.interference-dials { justify-content: center; margin: 0 0 8px; }
+.interference-single .interference-map-panel { max-width: none; }
+.interference-single-dials {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  margin: 16px 0 0;
+}
+.interference-single-dials .interference-dial {
+  padding: 10px 4px;
+  border: 1px solid #d6e7ec;
+  border-radius: 12px;
+  background: #f4fafb;
+  text-align: center;
+}
+.interference-single-dials small { font-size: 13px; color: #315f72; }
+.interference-dial {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  flex: 1 1 0;
+  color: var(--phase-color);
+}
+.interference-dial.waiting { color: #59717e; }
+.interference-dial.waiting i { opacity: .45; }
+.interference-time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.interference-clock {
+  position: relative;
+  width: clamp(44px, 7vw, 64px);
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.interference-clock i {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 2px);
+  width: 38%;
+  height: 4px;
+  border-radius: 4px;
+  transform-origin: 0 50%;
+  background: currentColor;
+}
+.interference-measure {
+  display: grid;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #edf5f7;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.interference-measure strong { color: #59367c; }
+.interference-plot { max-width: 620px; margin: 12px auto 0; }
+.interference-plot figcaption, .interference-note { font-size: 13px; line-height: 1.5; }
+.interference-note { margin: 8px 0 0; }
+@media (max-width: 640px) {
+  .interference-reading { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 580px) {
+  .interference-single-dials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .interference-single-dials > :first-child { grid-column: 1 / -1; }
+  .wave-phase-controls button { padding: 6px 9px; font-size: 13px; }
+}
+.interference-equation {
+  max-width: 720px;
+  margin: 14px auto;
+  padding: 8px;
+  overflow-x: auto;
+  border: 1px solid #c8dde4;
+  border-radius: 14px;
+  background: white;
+  font-size: clamp(17px, 2.4vw, 27px);
+}

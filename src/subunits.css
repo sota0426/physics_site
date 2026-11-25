@@ -18,6 +18,36 @@
 .drag-step-art{width:calc(100% - 52px);max-width:900px;margin:24px auto 0;background:#f7f3e8;border:1px solid #d8e3ce;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px #31533112}.drag-step-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}@media(max-width:580px){.drag-step-art{width:calc(100% - 28px);margin-top:16px;border-radius:13px}.drag-step-art img{aspect-ratio:4/3}}
 .relative-step-art{position:relative;width:calc(100% - 52px);max-width:900px;margin:24px auto 0;border:1px solid #d8e3ce;border-radius:18px;overflow:hidden;background:#edf5e9;box-shadow:0 10px 26px #31533112}.relative-step-art>img{display:block;width:100%;height:auto}.relative-step-art>svg{position:absolute;inset:0;display:block;width:100%;height:100%}.rv-vector{fill:none;stroke-width:14;stroke-linecap:round;filter:drop-shadow(0 4px 4px #fff)}.rv-vector.green{stroke:#285d40}.rv-vector.gold{stroke:#bd822b}.rv-vector.blue{stroke:#39779f}.rv-origin{fill:#285d40;stroke:#fff;stroke-width:7}.rv-label,.rv-equation{display:flex;align-items:center;justify-content:center;height:100%;border:4px solid;border-radius:28px;background:#fffdf5ed;font-size:34px;font-weight:800;box-shadow:0 5px 14px #223b2b24}.rv-label{flex-direction:column;gap:2px}.rv-label small{display:block;font-size:18px;line-height:1.1;font-weight:800;letter-spacing:.04em}.rv-label .katex{font-size:1.18em}.rv-label.green{border-color:#7fac89;color:#285d40}.rv-label.gold{border-color:#d0a45f;color:#8a5c19}.rv-label.blue{border-color:#78a4bf;color:#315f7d}.rv-equation{border-color:#a9bea8;color:#294f3a;background:#fffff3f0;font-size:32px}.rv-equation .katex{font-size:1.1em}.rv-equation-pair{flex-direction:column;gap:5px;font-size:28px}.rv-equation-pair>small{font-size:17px;line-height:1.1;font-weight:800;color:#8c733e}.rv-equation-pair>.math-formula:first-child{color:#315f49}.rv-equation-pair>.math-formula:last-child{color:#8a5c19}.rv-car-tag rect{fill:#fffdf5ed;stroke:#9caf9d;stroke-width:4}.rv-car-tag text{font-family:inherit;font-size:28px;font-weight:800;text-anchor:middle;fill:#48634e}.relative-step-3 .drag-step-dialogue{background:linear-gradient(145deg,#eef4f8,#fffdf9)}@media(max-width:580px){.relative-step-art{width:calc(100% - 28px);margin-top:16px;border-radius:13px}.rv-vector{stroke-width:18px}.rv-label,.rv-equation{font-size:36px}.rv-label small{font-size:21px}.rv-equation-pair{font-size:31px}.rv-equation-pair>small{font-size:20px}}
 .concept-dialogue-turn small{display:none}.concept-dialogue-turn p{font-size:11px;line-height:1.9}@media(max-width:580px){.concept-dialogue-turn p{font-size:10px}}
+
+/* Shared lesson typography: match the readable scale used by the wavefront lesson. */
+.subunit-lesson .concept-dialogue-turn p,
+.subunit-lesson .trig-dialogue p,
+.subunit-lesson .lesson-speech p,
+.subunit-lesson .vector-dialogue p{
+ font-size:15px;
+ line-height:1.9;
+}
+
+.subunit-lesson [class*="-intro"]>p,
+.subunit-lesson [class*="-step"]>header>p,
+.subunit-lesson [class*="-step-header"]>p,
+.subunit-lesson .dialogue-takeaway strong{
+ font-size:15px;
+ line-height:1.85;
+}
+
+@media(max-width:580px){
+ .subunit-lesson .concept-dialogue-turn p,
+ .subunit-lesson .trig-dialogue p,
+ .subunit-lesson .lesson-speech p,
+ .subunit-lesson .vector-dialogue p,
+ .subunit-lesson [class*="-intro"]>p,
+ .subunit-lesson [class*="-step"]>header>p,
+ .subunit-lesson [class*="-step-header"]>p,
+ .subunit-lesson .dialogue-takeaway strong{
+  font-size:14px;
+ }
+}
 .mission-diagram-equation{display:flex;align-items:center;justify-content:center;height:100%;color:#315f49;font-size:18px;font-weight:700}.mission-diagram-equation.west{color:#a56d32}
 .velocity-road-scene{display:block;padding:0!important;background:#eef4e9!important;min-height:0!important}.velocity-road-art{position:relative;overflow:hidden}.velocity-road-art>img{display:block;width:100%;height:auto}.velocity-road-art>svg{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none!important}.velocity-road-arrow{fill:none;stroke-width:14;stroke-linecap:round;filter:drop-shadow(0 4px 4px #fff)}.velocity-road-arrow.car-a{stroke:#28684a;marker-end:url(#velocity-road-arrow-green)}.velocity-road-arrow.car-b{stroke:#3f7193;marker-end:url(#velocity-road-arrow-blue)}.velocity-car-tag rect,.velocity-east-tag rect{fill:#fffdf5ed;stroke-width:4}.velocity-car-tag text,.velocity-east-tag text{font-family:inherit;font-size:31px;font-weight:800;text-anchor:middle}.velocity-car-tag.car-a rect{stroke:#b98a29}.velocity-car-tag.car-a text{fill:#76561c}.velocity-car-tag.car-b rect{stroke:#6e9ab7}.velocity-car-tag.car-b text{fill:#365f7a}.velocity-road-equation{display:flex;align-items:center;justify-content:center;height:100%;border:4px solid;border-radius:28px;background:#fffdf5ed;font-size:29px;font-weight:800;box-shadow:0 5px 14px #223b2b24}.velocity-road-equation.car-a{border-color:#8eb192;color:#285d40}.velocity-road-equation.car-b{border-color:#89abc1;color:#315f7d}.velocity-road-equation .katex{font-size:1.1em}.velocity-east-tag rect{stroke:#9caf9d}.velocity-east-tag text{fill:#48634e}.velocity-east-tag path{fill:none;stroke:#28684a;stroke-width:8;stroke-linecap:round;marker-end:url(#velocity-road-arrow-green)}
 .velocity-decomposition{margin:17px 0 0;border:1px solid #d4e0ce;border-radius:13px;overflow:hidden;background:linear-gradient(#edf3e9 1px,transparent 1px),linear-gradient(90deg,#edf3e9 1px,transparent 1px),#fbfdf8;background-size:20px 20px}.velocity-decomposition svg{display:block;width:100%;height:auto}.velocity-axis{fill:none;stroke:#91a38d;stroke-width:2}.velocity-original,.velocity-x,.velocity-y{fill:none;stroke-linecap:round;marker-end:url(#velocity-component-arrow)}.velocity-original{stroke:#315f49;stroke-width:6;color:#315f49}.velocity-x{stroke:#c38a33;stroke-width:5;color:#c38a33}.velocity-y{stroke:#5687ac;stroke-width:5;color:#5687ac}.velocity-right-angle{fill:none;stroke:#8fa18a;stroke-width:2}.velocity-angle{fill:none;stroke:#9d7c3f;stroke-width:2}.velocity-decomposition text{font-family:inherit;font-size:13px;font-weight:700;fill:#677965}.velocity-equation{display:flex;align-items:center;justify-content:center;height:100%;color:#a56f23;font-size:16px;font-weight:700}.velocity-equation.original{color:#315f49;font-size:19px}.velocity-equation.vertical{color:#456f91}@media(max-width:580px){.velocity-equation{font-size:13px}.velocity-equation.original{font-size:16px}}

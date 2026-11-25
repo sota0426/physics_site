@@ -275,10 +275,13 @@
 }
 
 .optics-research-flow article.goal>b{
- width:auto;
- padding:0 10px;
- border-radius:18px;
+ width:35px;
+ height:35px;
+ padding:0;
+ border-radius:50%;
  background:#315f72;
+ font-size:9px;
+ letter-spacing:-.02em;
 }
 
 .optics-research-flow>div>svg{
@@ -345,7 +348,74 @@
  background:#f9fcfd;
 }
 
-.refraction-illustration svg{display:block;width:100%;height:auto}
+.refraction-picture{
+ position:relative;
+ overflow:hidden;
+ aspect-ratio:1672/941;
+ background:#eef9fc;
+}
+
+.refraction-picture>img{
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.refraction-illustration .refraction-picture>svg{
+ position:absolute;
+ inset:0;
+ display:block;
+ width:100%;
+ height:100%;
+}
+
+.picture-normal{
+ fill:none;
+ stroke:#315f72;
+ stroke-width:6;
+ stroke-dasharray:18 16;
+ opacity:.82;
+}
+
+.picture-angle{
+ fill:none;
+ stroke:#315f72;
+ stroke-width:8;
+ stroke-linecap:round;
+}
+
+.picture-chip rect,
+.picture-angle-label rect{
+ fill:#fffffff0;
+ stroke:#b9d2dc;
+ stroke-width:3;
+ filter:drop-shadow(0 5px 8px #315f7224);
+}
+
+.picture-angle-label rect{
+ fill:#fff2d8f2;
+ stroke:#d38a3f;
+}
+
+.refraction-illustration svg .picture-chip text,
+.refraction-illustration svg .picture-angle-label text{
+ font:800 38px "Noto Sans JP",sans-serif;
+ text-anchor:middle;
+ fill:#315f72;
+}
+
+.refraction-illustration svg .picture-angle-label text{
+ fill:#8c541f;
+}
+
+.picture-chip line{
+ fill:none;
+ stroke:#315f72;
+ stroke-width:7;
+ stroke-linecap:round;
+}
+
 .refraction-illustration svg text{
  fill:#315f72;
  font:700 16px "Noto Sans JP",sans-serif;
@@ -768,8 +838,8 @@
 
 .boundary-toolbar{
  display:grid;
- grid-template-columns:1fr minmax(240px,1.4fr) auto;
- gap:18px;
+ grid-template-columns:minmax(280px,auto) minmax(170px,.8fr) minmax(260px,1fr);
+ gap:14px;
  align-items:center;
  padding:15px 22px;
  border-bottom:1px solid #d5e4e9;
@@ -786,21 +856,116 @@
 }
 
 .boundary-toolbar select{padding:7px 11px}
+.boundary-toolbar label.is-disabled{opacity:.45}
 .boundary-toolbar input[type="range"]{flex:1;min-width:100px;accent-color:#d47e2d}
-.boundary-toolbar>div{
+.boundary-actions{
+ display:flex;
+ gap:10px;
+ align-items:stretch;
+ white-space:nowrap;
+}
+.boundary-play{
+ display:inline-flex;
+ gap:7px;
+ align-items:center;
+ justify-content:center;
+ min-width:104px;
+ min-height:42px;
+ padding:8px 14px;
+ border:1px solid #acc9d5;
+ border-radius:11px;
+ background:#fff;
+ color:#315f72;
+ font:800 12px/1.2 inherit;
+ cursor:pointer;
+}
+.boundary-play:hover{background:#f6fbfd}
+.boundary-angle-pair{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ min-width:0;
+}
+.boundary-angle-pair>div{
  display:flex;
  gap:8px;
  align-items:baseline;
- padding:7px 13px;
+ justify-content:center;
+ min-width:0;
+ padding:8px 10px;
  border-radius:11px;
  background:#e8f2f6;
  white-space:nowrap;
 }
-.boundary-toolbar>div span{font-size:11px;font-weight:800;color:#66838f}
-.boundary-toolbar>div b{font-size:18px;color:#2c6479}
-.boundary-laws{display:grid!important;grid-template-columns:1fr 1fr;gap:14px!important}
-.boundary-laws span{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.boundary-laws b{color:#b86a27;font-size:14px}
+.boundary-angle-pair span{font-size:11px;font-weight:800;color:#66838f}
+.boundary-angle-pair b{font-size:18px;color:#2c6479}
+.boundary-mode{justify-self:start;flex:1}
+.boundary-mode button{padding:8px 15px!important;border-radius:9px!important;color:#587783;font:800 12px/1.2 inherit;cursor:pointer}
+.boundary-laws{
+ display:grid!important;
+ grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+ gap:16px!important;
+ padding:18px 20px!important;
+ background:#f6fafb!important;
+}
+.boundary-laws article{
+ display:grid;
+ grid-template-rows:auto 1fr auto;
+ min-width:0;
+ min-height:180px;
+ padding:18px 20px;
+ border:2px solid #cbdde4;
+ border-radius:16px;
+ background:#fff;
+ text-align:center;
+ opacity:.84;
+}
+.boundary-laws article.active{border-color:#e4a461;background:#fffaf0;opacity:1}
+.boundary-laws article>small{display:block;color:#b86a27;font-size:18px;font-weight:900;text-align:center}
+.boundary-law-formulas{
+ display:grid;
+ gap:8px;
+ place-content:center;
+ min-width:0;
+ padding:9px 0;
+ overflow-x:auto;
+}
+.boundary-laws .boundary-law-formulas .math-formula.math-display{margin:0;color:#285c70;font-size:clamp(50px,6vw,76px)!important;white-space:nowrap}
+.boundary-laws .boundary-law-formulas.snell .math-formula.math-display{font-size:clamp(38px,4.5vw,58px)!important}
+.boundary-law-formulas>span{color:#7c9098;font-size:15px;font-weight:900}
+.boundary-laws article>p{margin:0;color:#607b86;font-size:15px;font-weight:800;text-align:center}
+
+.diffraction-lab .wavefront-controls{display:grid;grid-template-columns:minmax(170px,1fr) minmax(104px,auto);width:min(100%,430px);flex-wrap:nowrap}
+.diffraction-lab .segmented{width:100%}
+.diffraction-lab .segmented button{flex:1}
+.diffraction-lab .wavefront-controls>button{min-width:104px;white-space:nowrap}
+.diffraction-lab .segmented button{padding:9px 13px;color:#547582;font:800 12px/1.2 inherit;white-space:nowrap;cursor:pointer}
+.diffraction-law{
+ display:grid;
+ grid-template-columns:minmax(230px,.75fr) minmax(0,1.25fr);
+ gap:20px;
+ align-items:center;
+ padding:18px 22px!important;
+ background:#fff8e9!important;
+}
+.diffraction-law>div{display:grid;gap:5px;justify-items:center;padding:10px 14px;border:1px solid #e4c98f;border-radius:13px;background:#fff}
+.diffraction-law small{color:#9b641f;font-size:11px;font-weight:900;text-align:center}
+.diffraction-law .math-display{margin:0;color:#285d70;font-size:clamp(27px,3.5vw,40px)}
+.diffraction-law strong{color:#536f7a;font-size:12px;font-weight:900;line-height:1.55;text-align:center}
+
+.interference-controls{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.interference-controls label,
+.interference-controls button{display:inline-flex;gap:7px;align-items:center;justify-content:center;min-height:40px;padding:8px 11px;border:1px solid #b7ced8;border-radius:11px;background:#fff;color:#385f70;font:800 11px/1.2 inherit;white-space:nowrap}
+.interference-controls label{cursor:pointer}
+.interference-controls input{width:16px;height:16px;margin:0;accent-color:#397d68}
+.interference-controls i{display:inline-block;width:16px;height:4px;border-radius:4px}
+.component-swatch{background:linear-gradient(90deg,#328baa 0 48%,#d97e2d 52%)}
+.sum-swatch{background:#2f6553}
+.interference-controls button{cursor:pointer}
+.interference-controls button:hover{background:#f6fbfd}
+.interference-law{display:grid;grid-template-columns:minmax(190px,.55fr) minmax(0,1.45fr);gap:20px;align-items:center;background:#eef7f3!important}
+.interference-law .math-display{margin:0;color:#2f6553;font-size:clamp(27px,3.4vw,40px)}
+.interference-law p{margin:0;color:#526f64;font-size:13px;font-weight:800;line-height:1.75}
 
 .segmented{
  display:flex;
@@ -844,8 +1009,18 @@
  .relative-index-example{grid-template-columns:1fr;padding:20px 18px}
  .relative-index-example p{grid-column:auto}
  .boundary-toolbar{grid-template-columns:1fr;padding:14px 17px}
- .boundary-toolbar label{flex-wrap:wrap}
+ .boundary-toolbar label{flex-wrap:nowrap}
+ .boundary-actions{width:100%}
+ .boundary-mode{flex:1}
+ .boundary-mode button{flex:1}
+ .boundary-play{flex:0 0 112px}
+ .boundary-angle-pair{grid-template-columns:1fr 1fr}
  .boundary-laws{grid-template-columns:1fr}
+ .diffraction-lab .wavefront-controls{display:grid;grid-template-columns:minmax(0,1fr) 112px;width:100%;flex-wrap:nowrap}
+ .diffraction-law{grid-template-columns:1fr 1fr}
+ .interference-controls{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .interference-controls label,.interference-controls button{width:100%;box-sizing:border-box}
+ .interference-law{grid-template-columns:1fr;text-align:center}
  .wavefront-lab>footer{padding:15px 17px;font-size:12px}
  .wavefront-dialogue .concept-dialogue-turn>div p{font-size:14px}
  .refraction-history-grid{grid-template-columns:1fr;padding:15px}
@@ -868,4 +1043,5 @@
  .wavefront-controls input[type="range"]{width:82px}
  .index-examples span{font-size:12px}
  .wavefront-takeaway{align-items:flex-start}
+ .diffraction-law{grid-template-columns:1fr}
 }

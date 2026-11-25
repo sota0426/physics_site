@@ -18,8 +18,8 @@ function VelocityRoadFigure({title}){
     <path d="M1135 650 H535" className="velocity-road-arrow car-b"/>
     <g className="velocity-car-tag car-a"><rect x="205" y="292" width="175" height="64" rx="30"/><text x="292" y="336">車 A</text></g>
     <g className="velocity-car-tag car-b"><rect x="1270" y="735" width="175" height="64" rx="30"/><text x="1357" y="779">車 B</text></g>
-    <foreignObject x="635" y="300" width="390" height="80"><div xmlns="http://www.w3.org/1999/xhtml" className="velocity-road-equation car-a"><MathFormula expression="v_A=+5［m/s］"/></div></foreignObject>
-    <foreignObject x="640" y="665" width="390" height="80"><div xmlns="http://www.w3.org/1999/xhtml" className="velocity-road-equation car-b"><MathFormula expression="v_B=-3［m/s］"/></div></foreignObject>
+    <foreignObject x="635" y="300" width="390" height="80"><div xmlns="http://www.w3.org/1999/xhtml" className="velocity-road-equation car-a"><MathFormula expression="v_A=+5[m/s]"/></div></foreignObject>
+    <foreignObject x="640" y="665" width="390" height="80"><div xmlns="http://www.w3.org/1999/xhtml" className="velocity-road-equation car-b"><MathFormula expression="v_B=-3m/s"/></div></foreignObject>
     <g className="velocity-east-tag"><rect x="1282" y="839" width="300" height="64" rx="30"/><text x="1432" y="883">東（＋）</text><path d="M1495 871 H1550"/></g>
    </svg>
   </div>
@@ -34,7 +34,7 @@ function MissionDiagram({type,title}){
  if(type==='displacement')scene=<>{ground}<path d="M90 225 C150 225 145 130 230 140 S300 230 370 202 S455 95 535 118" fill="none" stroke="#d6b75e" strokeWidth="10" strokeLinecap="round" strokeDasharray="2 16"/><circle cx="90" cy="225" r="12" fill="#3d7254"/><circle cx="535" cy="118" r="15" fill="#d49c43"/><path d="M105 213 L520 125" className="diagram-vector"/><text x="75" y="270">START</text><text x="505" y="92">SAMPLE</text><text x="275" y="145" className="diagram-label">変位</text></>;
  else if(type==='acceleration')scene=<><path d="M110 250 V135 Q110 75 175 75 H540" fill="none" stroke="#ccd8c5" strokeWidth="30" strokeLinecap="round"/><rect x="90" y="150" width="40" height="62" rx="9" fill="#f5e5ae" stroke="#315c48" strokeWidth="3"/><rect x="250" y="55" width="62" height="40" rx="9" fill="#f5e5ae" stroke="#315c48" strokeWidth="3"/><path d="M70 185 V100" className="diagram-vector"/><path d="M275 35 H385" className="diagram-vector"/><path d="M160 130 L250 105" stroke="#d29c45" strokeWidth="4" strokeDasharray="7 7" markerEnd="url(#arrow)"/><text x="170" y="158" className="diagram-label">Δv</text></>;
  else if(type==='components')scene=<><path d="M105 245 H565 M105 245 V45" stroke="#8ca395" strokeWidth="2"/><path d="M105 245 L465 75" className="diagram-vector"/><path d="M105 245 H465" className="diagram-component"/><path d="M465 245 V75" className="diagram-component"/><path d="M435 245 V215 H465" fill="none" stroke="#8ca395" strokeWidth="2"/><text x="270" y="272">x 成分</text><text x="478" y="165">y 成分</text><text x="275" y="135" className="diagram-label">もとのベクトル</text></>;
- else if(type==='river')scene=<><rect x="40" y="50" width="560" height="200" rx="28" fill="url(#river)"/><path d="M80 90 H555 M80 210 H555" stroke="#fff" strokeWidth="3" strokeDasharray="12 14" opacity=".65"/><path d="M300 210 V105" className="diagram-vector"/><path d="M300 210 H450" className="diagram-component"/><path d="M300 210 L450 105" className="diagram-result"/><path d="M275 225 L300 190 L325 225 Z" fill="#fff7dc" stroke="#315c48" strokeWidth="3"/><text x="210" y="145">船 4［m/s］</text><text x="355" y="235">流れ 3［m/s］</text><text x="390" y="135" className="diagram-label">岸から見た速度</text></>;
+ else if(type==='river')scene=<><rect x="40" y="50" width="560" height="200" rx="28" fill="url(#river)"/><path d="M80 90 H555 M80 210 H555" stroke="#fff" strokeWidth="3" strokeDasharray="12 14" opacity=".65"/><path d="M300 210 V105" className="diagram-vector"/><path d="M300 210 H450" className="diagram-component"/><path d="M300 210 L450 105" className="diagram-result"/><path d="M275 225 L300 190 L325 225 Z" fill="#fff7dc" stroke="#315c48" strokeWidth="3"/><text x="210" y="145">船 4m/s</text><text x="355" y="235">流れ 3m/s</text><text x="390" y="135" className="diagram-label">岸から見た速度</text></>;
  else if(type==='forces')scene=<>
   <text x="42" y="38" className="diagram-label">実験台を上から見る</text>
   <path d="M70 258 H575 M70 258 V45" stroke="#c7d4c0" strokeWidth="2" strokeDasharray="6 8"/>
@@ -131,8 +131,8 @@ function AccelerationFigure({kind}){
    {isLine?<>
     <path d="M215 690 H470" className="accel-vector green" markerEnd="url(#accel-green-line)"/>
     <path d="M1030 690 H1435" className="accel-vector gold" markerEnd="url(#accel-gold-line)"/>
-    <foreignObject x="225" y="565" width="300" height="105"><div xmlns="http://www.w3.org/1999/xhtml" className="accel-label green"><small>はじめの速度</small><MathFormula expression="v_1=2［m/s］"/></div></foreignObject>
-    <foreignObject x="1080" y="565" width="330" height="105"><div xmlns="http://www.w3.org/1999/xhtml" className="accel-label gold"><small>3［s］後の速度</small><MathFormula expression="v_2=8［m/s］"/></div></foreignObject>
+    <foreignObject x="225" y="565" width="300" height="105"><div xmlns="http://www.w3.org/1999/xhtml" className="accel-label green"><small>はじめの速度</small><MathFormula expression="v_1=2m/s"/></div></foreignObject>
+    <foreignObject x="1080" y="565" width="330" height="105"><div xmlns="http://www.w3.org/1999/xhtml" className="accel-label gold"><small>3［s］後の速度</small><MathFormula expression="v_2=8m/s"/></div></foreignObject>
     <foreignObject x="455" y="125" width="650" height="225"><div xmlns="http://www.w3.org/1999/xhtml" className="accel-equation"><p>平均加速度</p><MathFormula expression="\bar{a}=\frac{Δv}{Δt}=\frac{8-2}{3}=2［m/s^2］"/></div></foreignObject>
     <foreignObject x="590" y="455" width="360" height="76"><div xmlns="http://www.w3.org/1999/xhtml" className="accel-time"><MathFormula expression="Δt=3［s］"/></div></foreignObject>
    </>:<>

@@ -6,19 +6,20 @@ import './wave-tree.css';
 
 const maps={
  'part-3-chapter-1':{
-  route:'WAVE FOUNDATIONS',subtitle:'振動が伝わる仕組みから、波に共通する四つの現象へ',goal:'波の進み方を\n一つの原理で説明できる',height:980,
+  route:'WAVE FOUNDATIONS',subtitle:'振動が伝わる仕組みから、波の重なりと干渉へ',goal:'波の重なりを\n干渉として説明できる',height:820,
   nodes:[
-   {key:'review',ref:[0,0],x:500,y:865,title:'波と媒質の運動',caption:'波長・振動数・速さを復習する'},
-   {key:'formula',ref:[1,0],x:500,y:710,title:'波の表し方',caption:'正弦波と位相を式で表す',prereqs:['review']},
-   {key:'front',ref:[2,0],x:500,y:555,title:'波面と射線',caption:'波の進む向きを図で捉える',prereqs:['formula']},
-   {key:'huygens',ref:[2,4],x:500,y:400,title:'ホイヘンスの原理',caption:'次の波面が生まれる仕組み',prereqs:['front']},
-   {key:'reflection',ref:[2,2],x:140,y:215,title:'反射',caption:'境界で波がはね返る',prereqs:['huygens']},
-   {key:'refraction',ref:[2,3],x:380,y:215,title:'屈折',caption:'速さの変化で進路が曲がる',prereqs:['huygens']},
-   {key:'diffraction',ref:[2,1],x:620,y:215,title:'回折',caption:'隙間や物体の背後へ回り込む',prereqs:['huygens']},
-   {key:'interference',ref:[2,5],x:860,y:215,title:'干渉',caption:'重なった波が強め合い弱め合う',prereqs:['huygens']},
+   {key:'review',ref:[0,0],x:500,y:705,title:'波と媒質の運動',caption:'波長・振動数・速さを復習する'},
+   {key:'formula',ref:[1,0],x:500,y:545,title:'波の表し方',caption:'正弦波と位相を式で表す',prereqs:['review']},
+   {key:'front',ref:[2,0],x:500,y:385,title:'波面と射線',caption:'波の進む向きを図で捉える',prereqs:['formula']},
+   {key:'interference',ref:[2,5],x:500,y:225,title:'干渉',caption:'重なった波が強め合い弱め合う',prereqs:['front']},
   ],
-  edges:[['review','formula'],['formula','front'],['front','huygens'],['huygens','reflection'],['huygens','refraction'],['huygens','diffraction'],['huygens','interference'],['reflection','goal'],['refraction','goal'],['diffraction','goal'],['interference','goal']],
-  goalPrereqs:['reflection','refraction','diffraction','interference'],levels:[['GOAL',5],['波の現象',22],['原理',42],['表し方',68],['START',88]]
+  edges:[['review','formula'],['formula','front'],['front','interference'],['interference','goal']],
+  goalPrereqs:['interference'],levels:[['GOAL',6],['干渉',27],['波面',47],['表し方',67],['START',88]],
+  related:[
+   {title:'波面の進み方を深掘り',caption:'本線を終えた後に、波面が生まれる仕組みを確かめる',items:[
+    {ref:[2,4],prereqs:['front'],caption:'次の波面が生まれる仕組みを考える'},
+   ]},
+  ]
  },
  'part-3-chapter-2':{
   route:'SOUND IN MOTION',subtitle:'音を波として捉え、音源と観測者の運動へ進む',goal:'音の聞こえ方を\n波の運動から予測できる',height:720,

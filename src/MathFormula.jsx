@@ -67,9 +67,12 @@ function fractionsToLatex(value){
 }
 
 export function expressionToLatex(expression){
- // 数式内の単位は「［m］」「［m/s］」のように全角の角括弧で明示する。
+ // 数式内の単位は「［m］」「m/s」のように全角の角括弧で明示する。
  const source=expression
   .replace(/［([^］]+)］/g,'\\mathrm{［$1］}')
+  // A slash in a velocity unit is not a fraction bar. Protect the unit before
+  // the generic fraction converter handles mathematical divisions.
+  .replace(/(?<![A-Za-z［])((?:k)?m\/s(?:\^?2|²)?)/g,'\\mathrm{$1}')
   .replace(/√\{([^{}]+)\}/g,'\\sqrt{$1}')
   .replace(/([A-Za-z])⃗([A-Z])→([A-Z])/g,'\\vec{$1}_{$2\\to $3}')
   .replace(/([A-Za-z])⃗([A-Z])/g,'\\vec{$1}_{$2}')
