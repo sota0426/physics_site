@@ -505,6 +505,13 @@ function Equation({children}) {
   return <div className="interference-equation"><MathFormula expression={children} display/></div>;
 }
 
+function StepHeader({number, kicker, title, children}) {
+  return <header className="huygens-step-header">
+    <b>{number}</b>
+    <div><span>{kicker}</span><h3>{title}</h3><p>{children}</p></div>
+  </header>;
+}
+
 export default function WaveInterferenceLesson() {
   return <section className="huygens-page interference-page">
     <header className="huygens-hero">
@@ -512,9 +519,9 @@ export default function WaveInterferenceLesson() {
       <p>点 P に届く波の位相を比べ、強め合う場所と弱め合う場所を見つけよう。</p>
     </header>
     <section className="huygens-step">
-      <h3>1. 波源から離れると、位相が遅れる</h3>
+      <StepHeader number="1" kicker="PHASE DELAY" title="波源から離れると、位相が遅れる">波源からの距離を、位相の遅れに換算しよう。</StepHeader>
       <Dialogue turns={[
-        ['owl','それでは、いよいよ波の本番だ。干渉について学ぶぞ。これまでは、一直線上を逆向きに進む波が重なって、定常波ができる様子を見たな。今度は、水面のように二次元に広がる波を考えよう。水面上に点 P を一つ取って、そこに届く二つの波がどう重なるかを調べるぞ。'],
+        ['owl','それでは、いよいよ波の本番だ。干渉について学ぶぞ。これまでは、一直線上を逆向きに進む波が重なって、定在波ができる様子を見たな。今度は、水面のように二次元に広がる波を考えよう。水面上に点を一つ取って、そこに届く二つの波がどう重なるかを調べるぞ。'],
         ['ryota','水面のどこかに点 P を決めて、そこでの揺れを見るんだね。まず何を調べればいいの？'],
       ]}/>
       <Dialogue turns={[
@@ -526,7 +533,7 @@ export default function WaveInterferenceLesson() {
       <SingleSourceLab/>
     </section>
     <section className="huygens-step alternate">
-      <h3>2. 点 P に届いた二つの波を足す</h3>
+      <StepHeader number="2" kicker="SUPERPOSITION" title="点 P に届いた二つの波を足す">位相の針と、波を足したときの振幅を見比べよう。</StepHeader>
       <Dialogue turns={[
         ['owl','今度は S₁ と S₂ を同位相で振動させよう。同じ速さ・同じ波長の波を出していても、点 P までの距離が違えば、届いた波の位相はずれる。'],
         ['ryota','波源ではそろっているのに、届いたところではずれるのか。'],
@@ -535,52 +542,178 @@ export default function WaveInterferenceLesson() {
       <PhaseLab/>
     </section>
     <section className="huygens-step">
-      <h3>3. 位相差の条件を、経路差の条件に直す</h3>
+      <StepHeader number="3" kicker="PHASE DIFFERENCE" title="位相の差で、強め合う条件を表現する">位相の差が何周分なら、針の向きがそろう？</StepHeader>
       <Dialogue turns={[
-        ['owl','点 P で最も強め合うのは、届いた二つの波が同位相のときだ。位相差が0でも、ちょうど何周かずれていても、針は同じ向きになるぞ。'],
+        ['owl','点 P で最も強め合うのは、届いた二つの波が同位相のときだ。'],
+        ['ryota','つまり、二つの波の位相が θ₁ = θ₂ になっているってことだね。'],
+        ['owl','悪くない。ただ、答えはそれ以外にもあるだろう。位相の針は一周すれば元の向きに戻る。片方がちょうど1周遅れてても針は同じ向きになる。'],
+        ['ryota','あ、そうか。ぴったり何周かずれていればいいんだ。つまり、２つの差を考えて、 θ₁ - θ₂ = 2π でも良いってことだ。'],
+        ['owl','そのとおり、ただこれはちょうど１周差の時だけを表現している。別に何周遅れれても良いわけだから、整数 n（n=0,1,2,...)を表してみよう。'],
+        ['ryota','θ₁ - θ₂ = 2πn ってわけだ。いいね。'],        
+        ['owl','そのとおり。ただし、さらに追加だ。必ずしもθ₁の方が大きいわけではない。２つの位相の差の「大きさ」を考慮したいから、マイナスにならないように絶対値をつける。これで条件式の出来上がりだ。'],
       ]}/>
       <Equation>{'|\\theta_1-\\theta_2|=2\\pi n'}</Equation>
+      <figure style={{ maxWidth: 360, margin: '1rem auto', textAlign: 'center' }}>
+        <svg viewBox="0 0 360 124" width="100%" role="img" aria-label="2本の位相の針はどちらも右を向いている。片方が1周遅れても針の向きは同じ。">
+          <g fill="none" stroke="currentColor" strokeWidth="1.5" opacity=".45">
+            <circle cx="85" cy="52" r="32"/>
+            <circle cx="275" cy="52" r="32"/>
+          </g>
+          <g fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M85 52h24m-6-5 6 5-6 5" stroke="#0e7490"/>
+            <path d="M275 52h24m-6-5 6 5-6 5" stroke="#a21caf"/>
+          </g>
+          <g fill="currentColor" textAnchor="middle" fontSize="15">
+            <text x="85" y="108">位相 θ₁</text>
+            <text x="275" y="108">位相 θ₂</text>
+            <text x="180" y="57">1周差（2π）</text>
+          </g>
+        </svg>
+        <figcaption>1周ずれても、針は同じ向き。</figcaption>
+      </figure>
       <Dialogue turns={[
-        ['owl','ここで n は 0、1、2、… だ。二つの波源は同位相で、波の速さと波長も同じだから、周期は共通だな。各波源から P までの距離を ℓ₁、ℓ₂ として、位相を書いてみよう。'],
+       ['ryota','おお、式がスッキリしたね。つまり、強め合う条件は「２つの位相の差がちょうど2πの整数倍である」ということか。'],
+        ['owl','その通り。本来はここで終わっても良いんだけどな、なかなか位相というものを扱うのは難しいから、もっと簡単なもので比較する方法も覚えておこう。'],         
+       ['ryota','どういうこと？'],
+        ['owl','例えば、家から学校までに向かうルートが２つあったとする。まっすぐ進むルートと、ぐるっと遠回りするルートお前ならどっちの道で学校にむかう？'],         
+       ['ryota','？？？　そりゃまっすぐ進むルートでしょ。当たり前じゃん。'],
+        ['owl','ふっ、無知な人間ほど疑問を持たないよな。俺は別に「両方とも同じ速さで進む」なんて一言も言ってないぜ。まっすぐ進むルートはすごく渋滞しているかもしれないだろ。比較するべきは時間であって距離ではない。'], 
+       ['ryota','...（なんじゃこいつ、きもっ）'],
+        ['owl','まあとにかく、お前のように人は距離で比較することに慣れているわけだ。それは今回も同様だ。「２つの波が同じ速さ、同じ周期で進む」という条件においては、２つの波は距離だけで比較することができる。ということで、距離の差で表す式を作っていくぞ。'], 
+       ['ryota','...（もっと普通に教えられただろ。教育者として失格だろ、こいつ）'],
+      ]}/>
+    </section>
+    <section className="huygens-step alternate">
+      <StepHeader number="4" kicker="PATH DIFFERENCE" title="強め合う条件を「距離の差」で表現する">二つの波源から点 P までの距離を比べよう。</StepHeader>
+      <Dialogue turns={[
+        ['owl','じゃあ、強め合う条件を、位相の差から距離の差で表す式に直してみよう。前に、波源から距離 x だけ離れた点での位相は、2π(t/T − x/λ) と表せただろ。これを使うぞ。S₁、S₂ それぞれから点 P までの距離を ℓ₁、ℓ₂ として、x に入れてみよう。'],
       ]}/>
       <Equation>{'\\theta_1=2\\pi\\left(\\frac{t}{T}-\\frac{\\ell_1}{\\lambda}\\right)'}</Equation>
       <Equation>{'\\theta_2=2\\pi\\left(\\frac{t}{T}-\\frac{\\ell_2}{\\lambda}\\right)'}</Equation>
       <Dialogue turns={[
-        ['owl','引き算すると、共通の時刻の項が消える。差の大きさを比べるために、絶対値をとろう。'],
+        ['owl','θ₁ - θ₂の式にこれらを代入する。すると、共通の時刻の項が消える。'],
+        ['ryota','２つの波の周期が同じだから消えるんだね。'],
+        ['owl','つまり、整えるとこのようになる。'],        
       ]}/>
-      <Equation>{'|\\theta_1-\\theta_2|=2\\pi\\frac{|\\ell_1-\\ell_2|}{\\lambda}'}</Equation>
+      <div className="interference-equation interference-equation-pair">
+        <MathFormula expression={'|\\theta_1-\\theta_2|=2\\pi\\frac{|\\ell_1-\\ell_2|}{\\lambda}'} display/>
+      </div>
       <Dialogue turns={[
-        ['owl','この位相差を 2πn とおくと、距離の差の大きさが波長の整数倍なら強め合うと分かる。'],
-        ['ryota','点 P を反対側に動かしたら、今度は ℓ₂ の方が長くなるよね。符号が変わっても、強め合うの？'],
-        ['owl','そうだ。1周遅れても1周先に進んでいても、針は同じ向きだろう。どちらの経路が長くても、距離が何波長分違うかが分かるように、差に絶対値をつけるんだ。'],
-        ['owl','上の図の「左 λ」と「右 λ」を比べてみろ。ℓ₁ と ℓ₂ が入れ替わっても、差の大きさは λ で、どちらでも針がそろうぞ。'],
+        ['owl','この式と、強め合う条件「θ₁ - θ₂ = 2πn」の式を合わせる。']
       ]}/>
-      <h4>最も強め合う条件</h4>
+      <div className="interference-equation interference-equation-pair">
+        <MathFormula expression={'2\\pi\\frac{|\\ell_1-\\ell_2|}{\\lambda}=2\\pi n'} display/>
+      </div>      
+      <Dialogue turns={[
+        ['owl','最後に式を整える。両辺の2πを約分すると、出来上がりだ。']
+      ]}/>
       <Equation>{'|\\ell_1-\\ell_2|=n\\lambda'}</Equation>
-      <h4>最も弱め合う条件</h4>
+      <figure style={{ maxWidth: 360, margin: '1rem auto', textAlign: 'center' }}>
+        <svg viewBox="0 0 360 182" width="100%" role="img" aria-label="S₁ から P までが3波長、S₂ から P までが2波長で、差は λ。">
+          <path d="M300 44v96M60 54v105M140 120v39" fill="none" stroke="currentColor" strokeDasharray="4 4" opacity=".4"/>
+          <g fill="none" strokeWidth="3">
+            <path d="M60 54 Q80 26 100 54 T140 54 T180 54 T220 54 T260 54 T300 54" stroke="#0e7490"/>
+            <path d="M140 120 Q160 92 180 120 T220 120 T260 120 T300 120" stroke="#a21caf"/>
+          </g>
+          <path d="M60 151v10m0-5h80m0-5v10" fill="none" stroke="currentColor"/>
+          <g fill="currentColor" textAnchor="middle" fontSize="15">
+            <text x="60" y="33">S₁</text>
+            <text x="140" y="99">S₂</text>
+            <text x="315" y="59">P</text>
+            <text x="315" y="125">P</text>
+            <text x="100" y="177">差は λ</text>
+          </g>
+        </svg>
+        <figcaption>点 P までの距離の差は、ちょうど1波長。</figcaption>
+      </figure>
+
       <Dialogue turns={[
-        ['owl','逆位相になるのは、半周、1周半、2周半とずれたときだ。経路差に直すとこうなる。二つの波の振幅が等しければ、完全に打ち消し合うぞ。'],
+        ['ryota','おお、これまたシンプルな形だ。距離と波長だけで表現できてる。'],
+        ['owl','そうだ。これが２つの波の距離の差（経路差）で表したバージョンだ。「経路差が波長の整数倍のとき、２つの波は強め合う」と表現できる。'],
+        ['ryota','ちょうど一周差して同じところにいる、みたいな感じだね。確かに角度とか難しいこと考えなくていいから、この方が理解しやすいかも。'],
+        ['owl','だろ？　だから、普段はこれを使うことの方が多い。ただし、「２つの波が周期や波長が同じである」という条件で出来上がった式だということを忘れるなよ。同じ速さだから、距離だけで比較できるんだ。'],
+        ['ryota','オーケー。'],
+      ]}/>
+
+      <h4>最も強め合う条件（波源が同位相の場合）</h4>
+      <Equation>{'|\\ell_1-\\ell_2|=n\\lambda'}</Equation>
+      <figure style={{ maxWidth: 360, margin: '1rem auto', textAlign: 'center' }}>
+        <svg viewBox="0 0 360 166" width="100%" role="img" aria-label="S₁ から点 P までの距離は ℓ₁、S₂ から点 P までの距離は ℓ₂。">
+          <g fill="none" strokeWidth="3" strokeLinecap="round">
+            <path d="M46 116L211 44" stroke="#0e7490"/>
+            <path d="M307 116L211 44" stroke="#a21caf"/>
+          </g>
+          <g fill="currentColor" textAnchor="middle" fontSize="15">
+            <circle cx="46" cy="116" r="4"/>
+            <circle cx="307" cy="116" r="4"/>
+            <circle cx="211" cy="44" r="4"/>
+            <text x="46" y="139">S₁</text>
+            <text x="307" y="139">S₂</text>
+            <text x="211" y="30">P</text>
+            <text x="106" y="73">ℓ₁</text>
+            <text x="279" y="77">ℓ₂</text>
+          </g>
+        </svg>
+        <figcaption>経路差は ℓ₁ と ℓ₂ の差の大きさ。</figcaption>
+      </figure>
+
+    </section>
+    <section className="huygens-step">
+      <StepHeader number="5" kicker="DESTRUCTIVE INTERFERENCE" title="最も弱め合う条件">山と谷が重なるとき、経路差はいくらになる？</StepHeader>
+      <Dialogue turns={[
+        ['owl','じゃあ、点 P で最も弱め合うとき、二つの位相の針はどんな向きだ？'],
+        ['ryota','正反対だね。片方の山と、もう片方の谷が重なる。半周ずれていればいいんだ。'],
+        ['owl','そうだ。そこからさらに1周、2周ずれても針は正反対のままだ。1波長で1周分ずれるから、距離の差はどうなる？'],
+        ['ryota','半波長、1波長半、2波長半……。波長の整数倍に、半波長を足せばいいんだ！'],
       ]}/>
       <Equation>{'|\\ell_1-\\ell_2|=\\left(n+\\frac{1}{2}\\right)\\lambda'}</Equation>
-      <p>どちらの式も n = 0、1、2、… 。</p>
       <Dialogue turns={[
-        ['owl','今の経路差の式は、波源が同位相のときのものだ。波源どうしの位相が初めから違うなら、そのずれも距離による位相のずれと合わせて、点 P での位相差を求めるんだ。強め合う場所や弱め合う場所も変わるぞ。'],
+        ['ryota','弱め合う式も、強め合う式と同じく n = 0、1、2、… なんだね。弱め合う式で n = 0 なら、経路差は半波長か。'],
+        ['owl','そのとおり。点 P に届いた二つの波の振幅が等しければ、逆位相のときに完全に打ち消し合うぞ。'],
       ]}/>
     </section>
     <section className="huygens-step alternate">
-      <h3>4. 山が重なる点を結ぶと、強め合う線になる</h3>
+      <StepHeader number="6" kicker="OUT-OF-PHASE SOURCES" title="補足：波源が初めから逆位相なら？">波源での半周のずれも、点 P での位相差に効いてくる。</StepHeader>
       <Dialogue turns={[
-        ['owl','点 P はもう十分見ただろう。今度は水面全体で、山と山が重なる場所を追ってみろ。'],
+        ['owl','ここまでの経路差の式は、波源が同位相の場合だ。今度は S₁ が山を出すときに、S₂ が谷を出すとしよう。点 P までの距離が同じなら、どうなる？'],
+        ['ryota','山と谷が同時に届くから、経路差がゼロでも弱め合うね。'],
+        ['owl','そうだ。じゃあ、片方の経路が半波長長かったら？'],
+        ['ryota','波源で半周ずれていて、進む間にもう半周分ずれる。位相の針が同じ向きになるから、今度は強め合うんだ。'],
+        ['owl','そのとおり。波源が逆位相なら、距離の差が波長の整数倍のときに弱め合い、整数倍に半波長を足した長さのときに強め合う。次の図でも、波源の位相を切り替えて確かめてみろ。'],
+      ]}/>
+    </section>
+    <section className="huygens-step">
+      <StepHeader number="7" kicker="INTERFERENCE PATTERN" title="山が重なる点を結ぶと、強め合う線になる">点 P を動かして、強め合う点の並びを追ってみよう。</StepHeader>
+      <Dialogue turns={[
+        ['owl','今度は水面全体で、山と山が重なる場所を追ってみよう。まず波源を「同位相」にして、紫の点の動きを見てみろ。'],
+      ]}/>
+      <ConstructiveLociLab/>
+      <Dialogue turns={[
         ['ryota','紫の点が線に沿って動いてる。強め合う場所をつなぐと、二つの波源の間を通る曲線になるの？'],
         ['owl','真ん中をよく見ろ。まっすぐだろう。波源が同位相なら、両方から同じ距離にある点が、真ん中の直線に並ぶんだ。'],
         ['ryota','あ、真ん中だけまっすぐだ。じゃあ、左右の曲がった線は？'],
-        ['owl','内側の曲線は経路差が1波長、その外側は2波長だ。どの線も、波源を結ぶ線分と交わる。この図では同位相にして見てみろ。'],
+        ['owl','波源が同位相なら、内側の曲線は経路差が1波長、その外側は2波長だ。どの線も、波源を結ぶ線分と交わるぞ。'],
         ['ryota','じゃあ、3波長、4波長って、線はいくらでも増えるの？'],
         ['owl','近い方の波源から P までの道に、波源どうしを結ぶ区間を足してみろ。それで遠い方の波源からも P へ行ける。遠い方からまっすぐ行くならさらに短くなるから、経路差が波源の間隔を超えることはないぞ。'],
         ['ryota','じゃあ、波長を短くすれば、その間隔にもっと何波長分も入るのか。'],
         ['owl','そうだ。波源の間隔を広げても、入る波長の整数倍は増える。せっかく設定を変えられるんだ。両方試して、線の本数を数えてみろ。'],
       ]}/>
-      <ConstructiveLociLab/>
+    </section>
+    <section className="huygens-step alternate">
+      <StepHeader number="8" kicker="SUMMARY" title="まとめ">波源でのずれと経路差から、点 P での重なり方を判断しよう。</StepHeader>
+      <Dialogue turns={[
+        ['owl','今日のまとめだ。点 P までに片方が1波長分だけ余計に進むと、位相はどれだけずれる？'],
+        ['ryota','ちょうど1周、つまり2πだね。波源が同位相なら、経路差が波長の整数倍のときに山と山が重なって最も強め合う。'],
+      ]}/>
+      <Equation>{'|\\ell_1-\\ell_2|=n\\lambda'}</Equation>
+      <Dialogue turns={[
+        ['owl','そこから半波長ずれると、山と谷が重なって最も弱め合う。点 P に届く二つの波の振幅が等しければ、完全に打ち消し合うぞ。'],
+      ]}/>
+      <Equation>{'|\\ell_1-\\ell_2|=\\left(n+\\frac{1}{2}\\right)\\lambda'}</Equation>
+      <Dialogue turns={[
+        ['ryota','どちらの式も n = 0、1、2、… だね。波源が逆位相なら、初めから半周ずれているから、経路差で見た強め合う条件と弱め合う条件が入れ替わる。'],
+        ['owl','そうだ。最後に、同じ経路差になる点をつないでみろ。波源が同位相なら、経路差ゼロの強め合う点は真ん中の直線に並び、1波長、2波長と差があるところには曲線ができるんだ。'],
+      ]}/>
     </section>
   </section>;
 }

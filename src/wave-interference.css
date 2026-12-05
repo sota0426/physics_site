@@ -1,11 +1,13 @@
-.interference-page .huygens-step > :is(h3, h4, p) {
+.interference-page .huygens-step > :is(h4, p) {
   max-width: 980px;
   margin-inline: auto;
 }
-.interference-page .huygens-step > h3 {
-  margin-top: 0;
-  font-size: clamp(23px, 3.1vw, 35px);
+.interference-page .huygens-step-header > b {
+  border-radius: 28%;
+  background: #3d7a98;
+  box-shadow: 0 6px 0 #b7d2de;
 }
+.interference-page .huygens-step-header span { color: #407f9f; }
 .interference-page .huygens-step > h4 { font-size: 21px; }
 .interference-page .huygens-step > p { line-height: 1.8; }
 
@@ -218,3 +220,11 @@
   background: white;
   font-size: clamp(17px, 2.4vw, 27px);
 }
+.interference-equation-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 18px;
+}
+.interference-equation-pair .katex-display { margin: 8px 0; }
