@@ -492,7 +492,7 @@ function ConstructiveLociLab() {
   </div>;
 }
 
-function Dialogue({turns}) {
+export function Dialogue({turns}) {
   return <div className="concept-dialogue-list huygens-dialogue">
     {turns.map(([speaker, text], index) => <div key={index} className={'concept-dialogue-turn ' + speaker + (speaker === 'owl' ? ' strong' : '')}>
       {speaker === 'owl' ? <img src="/assets/vector-owl.png" alt="案内役のフクロウ"/> : <SotaCharacter/>}
@@ -505,7 +505,7 @@ function Equation({children}) {
   return <div className="interference-equation"><MathFormula expression={children} display/></div>;
 }
 
-function StepHeader({number, kicker, title, children}) {
+export function StepHeader({number, kicker, title, children}) {
   return <header className="huygens-step-header">
     <b>{number}</b>
     <div><span>{kicker}</span><h3>{title}</h3><p>{children}</p></div>

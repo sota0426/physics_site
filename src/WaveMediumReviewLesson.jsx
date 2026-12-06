@@ -110,7 +110,7 @@ function LongitudinalWaveMapCanvas({running,speed,resetKey}){
  return <canvas ref={canvasRef} className="longitudinal-map-canvas" role="img" aria-label="縦波の粒子の左右運動と、それを上下の変位として表したグラフの対応">縦波と変位グラフを対応させるアニメーション</canvas>;
 }
 
-function LongitudinalTranslationLab(){
+export function LongitudinalTranslationLab(){
  const reduced=typeof window!=='undefined'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const [running,setRunning]=useState(!reduced),[speed,setSpeed]=useState(1),[resetKey,setResetKey]=useState(0);
  return <section className="longitudinal-link-panel">

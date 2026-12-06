@@ -22,13 +22,14 @@ const maps={
   ]
  },
  'part-3-chapter-2':{
-  route:'SOUND IN MOTION',subtitle:'音を波として捉え、音源と観測者の運動へ進む',goal:'音の聞こえ方を\n波の運動から予測できる',height:720,
+  route:'SOUND IN MOTION',subtitle:'音を波として捉え、音源と観測者の運動へ進む',goal:'音の聞こえ方を\n波の運動から予測できる',height:850,
   nodes:[
-   {key:'sound',ref:[0,0],x:500,y:590,title:'音の性質',caption:'反射・屈折・回折・干渉'},
+   {key:'sound-review',ref:[0,0],x:500,y:730,title:'音の復習',caption:'縦波・弦の振動・気柱の共鳴'},
+   {key:'sound',ref:[0,1],x:500,y:575,title:'音の性質',caption:'反射・屈折・回折・干渉',prereqs:['sound-review']},
    {key:'doppler',ref:[1,0],x:500,y:415,title:'基本のドップラー効果',caption:'音源か観測者の一方が動く',prereqs:['sound']},
    {key:'both',ref:[1,1],x:320,y:230,title:'音源と観測者が動く',caption:'二つの運動を一つの式へ',prereqs:['doppler']},
    {key:'echo',ref:[1,2],x:680,y:230,title:'反射とドップラー効果',caption:'反射体・風・斜め方向へ応用',prereqs:['doppler']},
-  ],edges:[['sound','doppler'],['doppler','both'],['doppler','echo'],['both','goal'],['echo','goal']],goalPrereqs:['both','echo'],levels:[['GOAL',7],['応用',31],['ドップラー効果',57],['START',84]]
+  ],edges:[['sound-review','sound'],['sound','doppler'],['doppler','both'],['doppler','echo'],['both','goal'],['echo','goal']],goalPrereqs:['both','echo'],levels:[['GOAL',7],['応用',27],['ドップラー効果',49],['音の性質',68],['START',86]]
  },
  'part-3-chapter-3':{
   route:'THE NATURE OF LIGHT',subtitle:'光線としての光と、波としての光を一つの地図でつなぐ',goal:'光を幾何光学と\n波動の両面から説明できる',height:1020,

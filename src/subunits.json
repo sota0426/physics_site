@@ -881,6 +881,17 @@
     ],
     "part-3-chapter-2-section-1": [
       {
+        "id": "part-3-chapter-2-section-1-lesson-20-review",
+        "label": "0",
+        "title": "音の復習",
+        "sourceLesson": "音と振動",
+        "goals": [
+          "空気中の音を縦波として説明し、弦の振動と気柱の共鳴を定常波で捉える。",
+          "共鳴する気柱の長さから、音源の振動数と音の波長を関連付ける。"
+        ],
+        "origin": "review"
+      },
+      {
         "id": "part-3-chapter-2-section-1-lesson-20-A",
         "label": "A",
         "title": "音の性質",

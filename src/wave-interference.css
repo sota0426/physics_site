@@ -8,6 +8,104 @@
   box-shadow: 0 6px 0 #b7d2de;
 }
 .interference-page .huygens-step-header span { color: #407f9f; }
+
+.sound-pipe-picker {
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.sound-pipe-picker legend {
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+.sound-pipe-picker > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+}
+.sound-pipe-picker button {
+  padding: 12px 16px;
+  border: 2px solid #9fbfcc;
+  border-radius: 12px;
+  background: #f4fafc;
+  color: #254e5c;
+  text-align: left;
+  cursor: pointer;
+}
+.sound-pipe-picker button[aria-pressed="true"] {
+  border-color: #24596d;
+  background: #24596d;
+  color: white;
+}
+.sound-pipe-picker strong,
+.sound-pipe-picker span { display: block; }
+.sound-pipe-picker strong { font-size: 1.2rem; }
+.sound-pipe-picker span { margin-top: 3px; }
+.interference-lab .wave-lab-controls button[aria-pressed="true"] {
+  background: #24596d;
+  border-color: #24596d;
+  color: #fff;
+}
+
+.sound-refraction-time {
+  margin: 12px 0 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #edf6fa;
+  color: #254e5c;
+}
+.sound-refraction-time-reading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.sound-refraction-time-reading strong {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.sound-refraction-time-slider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: .85rem;
+}
+.sound-refraction-time-slider input {
+  width: 100%;
+  margin: 0;
+  accent-color: #397b98;
+}
+
+.acoustic-flow {
+  display: grid;
+  gap: 32px;
+  max-width: 620px;
+  margin: 28px auto;
+  padding: 0;
+  list-style: none;
+}
+.acoustic-flow > li {
+  position: relative;
+  padding: 18px;
+  border: 1px solid #bad1db;
+  border-radius: 14px;
+  background: #f3f9fb;
+  text-align: center;
+}
+.acoustic-flow > li:not(:last-child)::after {
+  content: "↓" / "";
+  position: absolute;
+  inset: auto 0 -30px;
+  color: #3e697b;
+  font-size: 21px;
+}
+.acoustic-flow h4 { margin: 0 0 8px; }
+.acoustic-flow p { margin: 8px 0 0; line-height: 1.7; }
+.acoustic-flow svg { display: block; max-width: 420px; width: 100%; margin: 8px auto; }
 .interference-page .huygens-step > h4 { font-size: 21px; }
 .interference-page .huygens-step > p { line-height: 1.8; }
 
