@@ -927,21 +927,8 @@
         "sourceGroup": 21,
         "sourcePage": 8,
         "goals": [
-          "音源と観測者が動く場合のドップラー効果がどのように表されるか理解する。"
-        ],
-        "origin": "syllabus"
-      },
-      {
-        "id": "part-3-chapter-2-section-2-lesson-21-C",
-        "label": "C",
-        "title": "音の反射とドップラー効果",
-        "sourceLesson": "ドップラー効果",
-        "sourceGroup": 21,
-        "sourcePage": 8,
-        "goals": [
-          "音が反射するときにもドップラー効果が観測されること、観測者が聞く音の振動数がどのように表されるか理解する。",
-          "風があるときのドップラー効果がどのように表されるか理解する。",
-          "観測者と音源の位置関係が斜めのときに、ドップラー効果がどのように表されるか理解する。"
+          "音源と観測者が動く場合のドップラー効果がどのように表されるか理解する。",
+          "道路脇で聞く音の高さを、観測者に向かう方向の速度成分から説明できる。"
         ],
         "origin": "syllabus"
       }
@@ -981,18 +968,6 @@
         "sourcePage": 8,
         "goals": [
           "光の反射と屈折について、反射の法則や屈折の法則が成り立つことを理解する。"
-        ],
-        "origin": "syllabus"
-      },
-      {
-        "id": "part-3-chapter-3-section-1-lesson-22-D",
-        "label": "D",
-        "title": "全反射",
-        "sourceLesson": "光の伝わり方",
-        "sourceGroup": 22,
-        "sourcePage": 8,
-        "goals": [
-          "絶対屈折率がより小さい媒質へ進むときに、全反射が起こることについて理解する。"
         ],
         "origin": "syllabus"
       },

@@ -1,0 +1,316 @@
+.lens-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  margin: .75rem 0;
+}
+
+.lens-controls fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: .4rem .65rem .65rem;
+  border: 1px solid #c8dde4;
+  border-radius: .7rem;
+  background: #f3f8fa;
+}
+
+.lens-controls legend {
+  font-weight: 700;
+}
+
+.lens-controls .wave-lab-controls {
+  justify-content: flex-start;
+  margin: 0;
+}
+
+.lens-ray-lab svg {
+  display: block;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.lens-ray-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.pinhole-display {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.pinhole-preview {
+  min-width: 0;
+  margin: 0;
+}
+
+.pinhole-preview figcaption {
+  margin-bottom: .4rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 550px) {
+  .pinhole-display {
+    grid-template-columns: 1fr;
+  }
+
+  .pinhole-preview {
+    width: min(100%, 15rem);
+    margin-inline: auto;
+  }
+}
+
+.pinhole-qualities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pinhole-qualities > li {
+  padding: .2em .65em;
+  border-radius: .5em;
+  font-weight: 700;
+}
+
+.pinhole-quality-high { color: #8f2f23; background: #fbe5df; }
+.pinhole-quality-low { color: #214c78; background: #e0edf9; }
+
+.hooke-illustration {
+  max-width: 21rem;
+}
+
+.interference-lab .wave-lab-controls .lens-visibility-toggle {
+  padding: .65rem 1.15rem;
+  border-color: #21566b;
+  background: #21566b;
+  color: #fff;
+  font-weight: 700;
+}
+
+.interference-lab .wave-lab-controls .lens-visibility-toggle:hover {
+  background: #174355;
+}
+
+.lens-visibility-toggle:focus-visible {
+  outline: 3px solid #407f9f;
+  outline-offset: 3px;
+}
+
+.lens-ray-lab > .pinhole-preview {
+  width: min(100%, 17rem);
+  margin: .85rem auto;
+}
+
+.lens-preview-no-focus {
+  display: grid;
+  min-height: 7rem;
+  place-items: center;
+  padding: .75rem;
+  border-radius: .6rem;
+  background: #162a35;
+  color: #f0f6f8;
+  text-align: center;
+}
+
+.lens-projection-result {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  max-width: 42rem;
+  margin: .85rem auto;
+}
+
+.lens-projection-result p {
+  margin: .35rem 0;
+}
+
+@media (max-width: 550px) {
+  .lens-projection-result {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lens-projection-result .lens-focus-good {
+  color: #a52d22;
+  font-weight: 700;
+}
+
+.lens-ray-lab .lens-focus-missed {
+  color: #24598b;
+  font-weight: 700;
+}
+
+.lens-triangle-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin: 0 0 .75rem;
+  padding: .5rem .75rem;
+  border: 1px solid #b7d1da;
+  border-radius: .65rem;
+}
+
+.lens-triangle-options label {
+  cursor: pointer;
+}
+
+.lens-formula-summary table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lens-formula-summary th,
+.lens-formula-summary td {
+  padding: .45em .55em;
+  border-bottom: 1px solid #b7d1da;
+  text-align: left;
+}
+
+.lens-object-position {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.lens-formula-diagram {
+  display: block;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.lens-formula-signs {
+  font-size: 1.35em;
+}
+
+.lens-formula-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+  margin-block: .75rem 1rem;
+}
+
+.lens-formula-main,
+.lens-formula-example,
+.lens-formula-selected {
+  padding: .75rem 1rem;
+  border-radius: .65rem;
+  background: #eef5f8;
+}
+
+.lens-formula-main {
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.lens-formula-overview dl {
+  margin: 0;
+}
+
+.lens-formula-overview dl div {
+  display: grid;
+  grid-template-columns: 1.5em 1fr;
+  padding: .35em 0;
+  border-bottom: 1px solid #b7d1da;
+}
+
+.lens-formula-overview dd {
+  margin: 0;
+}
+
+.lens-formula-example {
+  margin-block: .75rem;
+}
+
+.lens-formula-example p,
+.lens-formula-selected h4 {
+  margin: 0;
+}
+
+.lens-formula-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lens-formula-matrix label {
+  display: flex;
+  align-items: baseline;
+  gap: .35em;
+}
+
+.lens-concave-summary {
+  padding: .75rem 1rem;
+  border-radius: .65rem;
+  background: #eef5f8;
+}
+
+.lens-concave-summary h4,
+.lens-concave-summary dl,
+.lens-concave-summary dd {
+  margin: 0;
+}
+
+.lens-concave-summary dl > div {
+  padding-top: .5rem;
+}
+
+.lens-concave-summary dl > div + div {
+  margin-top: .5rem;
+  border-top: 1px solid #b7d1da;
+}
+
+.lens-concave-summary dt {
+  font-weight: 700;
+}
+
+.lens-formula-example {
+  background: #fff;
+}
+
+.lens-formula-example h5,
+.lens-formula-example dl,
+.lens-formula-example dd {
+  margin: 0;
+}
+
+.lens-formula-example h5 {
+  font-size: 1em;
+  margin-bottom: .35rem;
+}
+
+.lens-formula-example dl > div {
+  display: grid;
+  grid-template-columns: minmax(7em, auto) 1fr;
+  align-items: baseline;
+  gap: .35rem .75rem;
+  padding: .4rem 0;
+  border-top: 1px solid #d5e4ea;
+}
+
+.lens-formula-example dt {
+  font-weight: 700;
+}
+
+.lens-example-result dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .75rem;
+}
+
+@media (max-width: 36rem) {
+  .lens-formula-example dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

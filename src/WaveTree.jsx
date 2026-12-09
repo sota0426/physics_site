@@ -11,7 +11,7 @@ const maps={
    {key:'review',ref:[0,0],x:500,y:705,title:'波と媒質の運動',caption:'波長・振動数・速さを復習する'},
    {key:'formula',ref:[1,0],x:500,y:545,title:'波の表し方',caption:'正弦波と位相を式で表す',prereqs:['review']},
    {key:'front',ref:[2,0],x:500,y:385,title:'波面と射線',caption:'波の進む向きを図で捉える',prereqs:['formula']},
-   {key:'interference',ref:[2,5],x:500,y:225,title:'干渉',caption:'重なった波が強め合い弱め合う',prereqs:['front']},
+   {key:'interference',ref:[2,5],x:680,y:225,title:'干渉',caption:'重なった波が強め合い弱め合う',prereqs:['front']},
   ],
   edges:[['review','formula'],['formula','front'],['front','interference'],['interference','goal']],
   goalPrereqs:['interference'],levels:[['GOAL',6],['干渉',27],['波面',47],['表し方',67],['START',88]],
@@ -27,27 +27,25 @@ const maps={
    {key:'sound-review',ref:[0,0],x:500,y:730,title:'音の復習',caption:'縦波・弦の振動・気柱の共鳴'},
    {key:'sound',ref:[0,1],x:500,y:575,title:'音の性質',caption:'反射・屈折・回折・干渉',prereqs:['sound-review']},
    {key:'doppler',ref:[1,0],x:500,y:415,title:'基本のドップラー効果',caption:'音源か観測者の一方が動く',prereqs:['sound']},
-   {key:'both',ref:[1,1],x:320,y:230,title:'音源と観測者が動く',caption:'二つの運動を一つの式へ',prereqs:['doppler']},
-   {key:'echo',ref:[1,2],x:680,y:230,title:'反射とドップラー効果',caption:'反射体・風・斜め方向へ応用',prereqs:['doppler']},
-  ],edges:[['sound-review','sound'],['sound','doppler'],['doppler','both'],['doppler','echo'],['both','goal'],['echo','goal']],goalPrereqs:['both','echo'],levels:[['GOAL',7],['応用',27],['ドップラー効果',49],['音の性質',68],['START',86]]
+   {key:'both',ref:[1,1],x:500,y:230,title:'音源と観測者が動く',caption:'両方が動く場合・道路脇で聞く場合',prereqs:['doppler']},
+  ],edges:[['sound-review','sound'],['sound','doppler'],['doppler','both'],['both','goal']],goalPrereqs:['both'],levels:[['GOAL',7],['応用',27],['ドップラー効果',49],['音の性質',68],['START',86]]
  },
  'part-3-chapter-3':{
   route:'THE NATURE OF LIGHT',subtitle:'光線としての光と、波としての光を一つの地図でつなぐ',goal:'光を幾何光学と\n波動の両面から説明できる',height:1020,
   nodes:[
    {key:'seeing',ref:[0,0],x:500,y:900,title:'ものが見えるということ',caption:'光と色の出発点'},
    {key:'speed',ref:[0,1],x:500,y:760,title:'光の速さ',caption:'光が伝わる速さを知る',prereqs:['seeing']},
-   {key:'boundary',ref:[0,2],x:500,y:620,title:'反射と屈折',caption:'境界での光の進み方',prereqs:['speed']},
-   {key:'total',ref:[0,3],x:175,y:390,title:'全反射',caption:'光を閉じ込めて導く',prereqs:['boundary']},
-   {key:'lens',ref:[1,0],x:500,y:470,title:'レンズを通る光',caption:'代表光線から像へ進む',prereqs:['boundary']},
-   {key:'lens-eq',ref:[1,4],x:500,y:275,title:'レンズの式',caption:'物体・像・焦点を結ぶ',prereqs:['lens']},
-   {key:'interference',ref:[2,0],x:825,y:470,title:'光の回折と干渉',caption:'光が波である証拠',prereqs:['boundary']},
-   {key:'grating',ref:[2,1],x:825,y:275,title:'回折格子',caption:'多数の光で干渉を調べる',prereqs:['interference']},
-  ],edges:[['seeing','speed'],['speed','boundary'],['boundary','total'],['boundary','lens'],['boundary','interference'],['total','goal'],['lens','lens-eq'],['lens-eq','goal'],['interference','grating'],['grating','goal']],goalPrereqs:['total','lens-eq','grating'],levels:[['GOAL',5],['三つのルート',27],['光の境界',61],['基礎',77],['START',91]],
+   {key:'boundary',ref:[0,2],x:500,y:620,title:'反射と屈折',caption:'境界での光の進み方・全反射',prereqs:['speed']},
+   {key:'lens',ref:[1,0],x:320,y:470,title:'レンズを通る光',caption:'代表光線から像へ進む',prereqs:['boundary']},
+   {key:'lens-eq',ref:[1,4],x:320,y:275,title:'レンズの式',caption:'物体・像・焦点を結ぶ',prereqs:['lens']},
+   {key:'interference',ref:[2,0],x:680,y:470,title:'光の回折と干渉',caption:'光が波である証拠',prereqs:['boundary']},
+   {key:'grating',ref:[2,1],x:680,y:275,title:'回折格子',caption:'多数の光で干渉を調べる',prereqs:['interference']},
+  ],edges:[['seeing','speed'],['speed','boundary'],['boundary','lens'],['boundary','interference'],['lens','lens-eq'],['lens-eq','goal'],['interference','grating'],['grating','goal']],goalPrereqs:['lens-eq','grating'],levels:[['GOAL',5],['二つのルート',27],['光の境界',61],['基礎',77],['START',91]],
   related:[
    {title:'光の性質を深掘り',caption:'色・振動方向・大気中での見え方',items:[
-    {ref:[0,4],prereqs:['boundary'],caption:'白色光を波長ごとに分ける'},
-    {ref:[0,5],prereqs:['seeing'],caption:'光が横波であることを確かめる'},
-    {ref:[0,6],prereqs:['seeing'],caption:'空の青や夕焼けを説明する'},
+    {ref:[0,3],prereqs:['boundary'],caption:'白色光を波長ごとに分ける'},
+    {ref:[0,4],prereqs:['seeing'],caption:'光が横波であることを確かめる'},
+    {ref:[0,5],prereqs:['seeing'],caption:'空の青や夕焼けを説明する'},
    ]},
    {title:'レンズと鏡の像',caption:'作図から写像公式までをつなぐ',items:[
     {ref:[1,1],prereqs:['lens'],caption:'実像と虚像を作図する'},

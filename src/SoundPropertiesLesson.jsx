@@ -206,6 +206,7 @@ export default function SoundPropertiesLesson() {
         ['owl','音が跳ね返るのが反射、向きが曲がるのが屈折。出入口や壁の端で広がるのが回折で、波が重なって強め合ったり弱め合ったりするのが干渉だ。'],
         ['ryota','同じ音でも、どこを通って耳に届いたかで聞こえ方が変わるんだね。'],
       ]}/>
+      <p><a className="secondary" href="#/learn/part-3-chapter-2-section-2/part-3-chapter-2-section-2-lesson-21-A">次へ：ドップラー効果</a></p>
     </section>
   </section>;
 }

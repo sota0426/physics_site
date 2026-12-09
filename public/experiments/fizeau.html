@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フィゾーの光速測定実験</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172334;font-family:system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:20px}canvas{display:block;width:100%;height:auto;border-radius:12px;background:#101923}section{background:white;padding:18px;margin-top:12px;border:1px solid #dce2e8;border-radius:12px}label{display:flex;justify-content:space-between;font-weight:600}input[type=range]{width:100%;accent-color:#287b9a;margin:12px 0}button{font:inherit;padding:9px 14px;border:1px solid #c3ced9;border-radius:8px;background:white;color:inherit;cursor:pointer}button:hover{background:#eaf1f6}.buttons{display:flex;gap:8px;flex-wrap:wrap}p{line-height:1.7}h1{font-size:1.5rem}#graph{margin-top:12px;background:#fff;border:1px solid #dce2e8}
+</style>
+</head>
+<body><main>
+<h1>フィゾーの光速測定実験</h1>
+<canvas id="sim" width="900" height="480" aria-label="回転歯車と光の往復運動"></canvas>
+<section>
+<label for="freq">歯車の回転速度 <output id="freqText"></output></label>
+<input id="freq" type="range" min="0" step="any">
+<div class="buttons"><button data-m="0">歯車停止</button><button data-m="1">最初の消光</button><button data-m="2">再び通過</button><button data-m="3">2回目の消光</button></div>
+<label for="speed" style="margin-top:18px">アニメーション速度 <output id="speedText">1.75倍</output></label>
+<input id="speed" type="range" min="0.25" max="2" step="0.25" value="1.75">
+</section>
+<canvas id="graph" width="900" height="210" aria-label="回転速度と平均透過光強度のグラフ"></canvas>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const ctx=$('sim').getContext('2d'), gc=$('graph').getContext('2d');
+const C=299792458,L=8633,N=720,TAU=2*L/C,FC=1/(2*N*TAU), MAX=4*FC;
+$('freq').max=MAX;
+const n=12,P=2*Math.PI/n, T=6, END=8;
+const mod=(x,y)=>((x%y)+y)%y;
+let f=FC,t=0,last=null;
+const X=250,Y=270,R=116,BY=168,M=815,S=65,H=132,OBS=65;
+const base=-Math.PI/2+P/2;
+const shift=()=>N*f*TAU;
+const phase=()=>mod(shift(),1);
+const strength=()=>Math.abs(1-2*phase());
+// 歯車の角度と衝突判定は同じ幾何学モデルを参照する。
+const gearAngle=time=>base+shift()*P*time/T;
+const isTooth=a=>Math.abs(mod(-Math.PI/2-a+P/2,P)-P/2)<=P/4+1e-10;
+const blocked=()=>isTooth(gearAngle(T));
+function line(c,x,y,X,Y,color,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+function text(c,s,x,y,size=14,color='#dce5ef',align='center'){c.font=`${size}px system-ui,sans-serif`;c.fillStyle=color;c.textAlign=align;c.fillText(s,x,y)}
+function dot(c,x,y,color,r=5,glow=true){c.save();if(glow){c.shadowColor=color;c.shadowBlur=16}c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill();c.restore()}
+function gear(a){ctx.save();ctx.translate(X,Y);ctx.rotate(a);ctx.beginPath();ctx.arc(0,0,R*.72,0,2*Math.PI);ctx.fillStyle='#8293a5';ctx.fill();for(let i=0;i<n;i++){let k=i*P;ctx.beginPath();ctx.arc(0,0,R,k-P/4,k+P/4);ctx.arc(0,0,R*.71,k+P/4,k-P/4,true);ctx.closePath();ctx.fillStyle='#a1b1c1';ctx.fill();ctx.strokeStyle='#d0dce6';ctx.lineWidth=1;ctx.stroke()}ctx.beginPath();ctx.arc(0,0,R*.57,0,2*Math.PI);ctx.fillStyle='#34485a';ctx.fill();for(let i=0;i<4;i++){ctx.save();ctx.rotate(i*Math.PI/2);ctx.fillStyle='#93a6b8';ctx.fillRect(12,-7,R*.51,14);ctx.restore()}dot(ctx,0,0,'#dbe3eb',9,false);ctx.restore()}
+function arrow(x,y,d,color){line(ctx,x,y,x-d*10,y-5,color,2);line(ctx,x,y,x-d*10,y+5,color,2)}
+function draw(){
+const a=gearAngle(t),hit=blocked(),tooth=isTooth(a);
+ctx.fillStyle='#101923';ctx.fillRect(0,0,900,480);
+text(ctx,'光の往復と歯車の回転',450,32,22);
+line(ctx,X,92,M,92,'#70859a');line(ctx,X,86,X,98,'#70859a');line(ctx,M,86,M,98,'#70859a');text(ctx,'L = 8,633 m',(X+M)/2,81,15);
+line(ctx,S,BY,M,BY,'#46525d');line(ctx,H,BY,H,OBS,'#46525d');
+ctx.fillStyle='#344759';ctx.fillRect(35,BY-17,30,34);dot(ctx,S,BY,'#ffe082',8);text(ctx,'光源',50,205);
+line(ctx,H-13,BY-13,H+13,BY+13,'#9bd6f0',4);text(ctx,'ハーフミラー',H,207,12);
+ctx.fillStyle='#cdd9e5';ctx.fillRect(M,BY-45,9,90);ctx.fillStyle='#667d91';ctx.fillRect(M+9,BY-45,7,90);text(ctx,'反射鏡',M+5,230);
+// 光は歯車の中心ではなく外周の歯と隙間を通る。
+gear(a);text(ctx,'回転歯車（正面模式図）',X,414,15);text(ctx,'12枚に模式化・実際は720枚',X,435,12,'#9fb2c5');
+ctx.beginPath();ctx.arc(X,BY,12,0,2*Math.PI);ctx.strokeStyle=tooth?'#ff7979':'#86d4c2';ctx.lineWidth=2;ctx.stroke();text(ctx,tooth?'歯':'隙間',X,137,14,tooth?'#ff9393':'#8fe1cd');
+line(ctx,S,BY,X-14,BY,'#f7d76a55',2);
+if(t<3){let x=X+(M-X)*t/3;line(ctx,X,BY,x,BY,'#ffda67',3);dot(ctx,x,BY,'#fff0a1',6);arrow(x-15,BY,1,'#ffda67')}
+else if(t<T){let x=M-(M-X)*(t-3)/3;line(ctx,M,BY,x,BY,'#ffae60',3);dot(ctx,x,BY,'#ffcc8b',6);arrow(x+15,BY,-1,'#ffae60')}
+else if(hit){if(t<T+.7){let p=(t-T)/.7;ctx.beginPath();ctx.arc(X,BY,10+24*p,0,2*Math.PI);ctx.strokeStyle=`rgba(255,100,100,${1-p})`;ctx.lineWidth=3;ctx.stroke()}line(ctx,X-9,BY-9,X+9,BY+9,'#ff6868',4);line(ctx,X-9,BY+9,X+9,BY-9,'#ff6868',4)}
+else{let p=Math.min(1,(t-T)/.8);let x=X+(H-X)*Math.min(1,2*p),y=BY+(OBS-BY)*Math.max(0,2*p-1);line(ctx,X,BY,x,BY,'#ffae60',3);if(p>.5)line(ctx,H,BY,H,y,'#ffae60',3);dot(ctx,x,y,'#ffd08a',5)}
+ctx.beginPath();ctx.ellipse(H,OBS,15,9,0,0,2*Math.PI);ctx.strokeStyle='#c7d4e1';ctx.lineWidth=2;ctx.stroke();dot(ctx,H,OBS,t>=T+.8&&!hit?'#ffd36a':'#566777',4,false);text(ctx,'観測者',H,43,14);
+const status=t<.15?'光が隙間を通過':t<3?'往路：反射鏡へ':t<T?'復路：歯車へ戻る':hit?'遮断：光が歯に衝突':'通過：光が観測者に届く';
+text(ctx,status,600,290,23,t<T?'#ffe099':hit?'#ff8989':'#9ee1ce');text(ctx,t<T?'光の移動中も歯車は回転する':hit?'戻った瞬間に歯が光を遮る':'戻った瞬間に隙間がある',600,317,14,'#b0c0cf');
+text(ctx,'観測光の平均強度',600,356,14);ctx.fillStyle='#2e3e4e';ctx.fillRect(440,369,320,16);ctx.fillStyle='#f5ce67';ctx.fillRect(440,369,320*strength(),16);text(ctx,(100*strength()).toFixed(1)+'%',600,416,24,'#ffe099');
+ctx.fillStyle='#273645';ctx.fillRect(35,457,830,5);ctx.fillStyle='#d6ae58';ctx.fillRect(35,457,830*t/END,5);
+}
+function plot(){
+  gc.fillStyle='#fff';gc.fillRect(0,0,900,210);
+  text(gc,'回転速度と観測光の平均強度',450,25,18,'#294956');
+  for(const level of [0,.5,1]){
+    const y=160-level*112;
+    line(gc,55,y,870,y,'#ccdae3');
+    text(gc,level*100+'%',47,y+4,13,'#294956','right');
+  }
+  gc.beginPath();
+  for(let i=0;i<=4;i++){
+    const x=55+815*i/4,y=160-(i%2===0?112:0);
+    if(i===0)gc.moveTo(x,y);else gc.lineTo(x,y);
+    text(gc,(i*FC).toFixed(i?1:0),x,181,13,'#294956');
+  }
+  gc.strokeStyle='#3a718d';gc.lineWidth=3;gc.stroke();
+  const x=55+815*f/MAX,y=160-112*strength();
+  line(gc,x,42,x,160,'#c48a60');
+  dot(gc,x,y,'#cb681c',6,false);
+  text(gc,'回転速度（回転/s）',455,201,14,'#294956');
+}
+function update(v){f=v;t=0;$('freq').value=v;$('freqText').textContent=f.toFixed(3)+' 回転/s';draw();plot()}
+$('freq').oninput=()=>update(Number($('freq').value));$('speed').oninput=()=>$('speedText').textContent=Number($('speed').value).toFixed(2)+'倍';document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>update(Number(b.dataset.m)*FC));
+function frame(now){let dt=last===null?0:Math.min(.05,(now-last)/1000);last=now;t=(t+dt*Number($('speed').value))%END;draw();requestAnimationFrame(frame)}
+update(FC);requestAnimationFrame(frame);
+</script></body></html>

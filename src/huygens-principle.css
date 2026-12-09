@@ -69,3 +69,8 @@
   font-size: 14px;
   line-height: 1.7;
 }
+
+.huygens-step > figure + .concept-dialogue-list,
+.huygens-step > .concept-dialogue-list + .concept-dialogue-list {
+  margin-block-start: 1.25rem;
+}

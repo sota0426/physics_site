@@ -1,0 +1,8 @@
+.fizeau-lab-frame {
+  display: block;
+  width: 100%;
+  height: 58rem;
+  margin: 1rem 0;
+  border: 1px solid #dce2e8;
+  border-radius: 12px;
+}

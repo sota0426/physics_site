@@ -99,7 +99,7 @@ function drawInterferenceLines(ctx, sources, wavelength, orderOffset, maxTravel,
   for (let order = firstOrder; order <= lastOrder; order++) {
     ctx.beginPath();
     let started = false;
-    for (let y = 0; y <= SOURCE_Y; y += 1) {
+    for (let y = 0; y <= HEIGHT; y += 1) {
       const point = pointForDifference(order + orderOffset, y, sources, SOURCE_Y, wavelength);
       if (sources.some(x => Math.hypot(point.x - x, SOURCE_Y - y) > maxTravel)) continue;
       if (started) ctx.lineTo(point.x, y);
@@ -124,12 +124,16 @@ function drawConstructiveLoci(ctx, time, showLines, showWeakLines, sources, wave
   const secondRadii = wavefrontRadii(time, .25 - secondPhaseOffset, wavelength, WIDTH + HEIGHT);
   for (const firstRadius of firstRadii) {
     for (const secondRadius of secondRadii) {
-      const point = upperIntersection(firstRadius, secondRadius, sources);
-      if (!point || point.y < 0 || point.x < 0 || point.x > WIDTH) continue;
-      ctx.fillStyle = '#fff';
-      dot(ctx, point, 8);
-      ctx.fillStyle = '#693d92';
-      dot(ctx, point, 5.5);
+      const upper = upperIntersection(firstRadius, secondRadius, sources);
+      if (!upper || upper.x < 0 || upper.x > WIDTH) continue;
+      const lower = {x: upper.x, y: 2 * SOURCE_Y - upper.y};
+      for (const point of upper.y === lower.y ? [upper] : [upper, lower]) {
+        if (point.y < 0 || point.y > HEIGHT) continue;
+        ctx.fillStyle = '#fff';
+        dot(ctx, point, 8);
+        ctx.fillStyle = '#693d92';
+        dot(ctx, point, 5.5);
+      }
     }
   }
 }
@@ -448,19 +452,17 @@ function ConstructiveLociLab() {
       <PlaybackButtons clock={clock}/>
     </div>
     <div className="interference-loci-settings">
-      <label>波長
-        <select value={wavelength} onChange={event => setWavelength(Number(event.target.value))}>
-          <option value={48}>短い</option>
-          <option value={WAVELENGTH}>標準</option>
-          <option value={96}>長い</option>
-        </select>
+      <label className="interference-range-control">
+        <span>波長 <output>{format(wavelength / WAVELENGTH)}倍（標準比）</output></span>
+        <input type="range" min="24" max="144" step="1" value={wavelength}
+          aria-valuetext={format(wavelength / WAVELENGTH) + '倍（標準比）'}
+          onChange={event => setWavelength(Number(event.target.value))}/>
       </label>
-      <label>波源の間隔
-        <select value={sourceSpacing} onChange={event => setSourceSpacing(Number(event.target.value))}>
-          <option value={152}>狭い</option>
-          <option value={SOURCES[1] - SOURCES[0]}>標準</option>
-          <option value={248}>広い</option>
-        </select>
+      <label className="interference-range-control">
+        <span>波源の間隔 <output>{format(sourceSpacing / (SOURCES[1] - SOURCES[0]))}倍（標準比）</output></span>
+        <input type="range" min="96" max="320" step="1" value={sourceSpacing}
+          aria-valuetext={format(sourceSpacing / (SOURCES[1] - SOURCES[0])) + '倍（標準比）'}
+          onChange={event => setSourceSpacing(Number(event.target.value))}/>
       </label>
       <label>波源どうしの位相
         <select value={secondPhaseOffset} onChange={event => setSecondPhaseOffset(Number(event.target.value))}>

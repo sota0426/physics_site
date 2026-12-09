@@ -42,6 +42,37 @@
 .sound-pipe-picker span { display: block; }
 .sound-pipe-picker strong { font-size: 1.2rem; }
 .sound-pipe-picker span { margin-top: 3px; }
+
+.sushi-timers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: 12px;
+}
+.sushi-timer {
+  padding: 12px 15px;
+  border: 1px solid #b6d4de;
+  border-radius: 12px;
+  background: #edf7fb;
+  color: #13576b;
+}
+.sushi-timer-customer {
+  border-color: #e9c49d;
+  background: #fff4e7;
+  color: #854619;
+}
+.sushi-timer-heading,
+.sushi-timer-reading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.sushi-timer-heading span { font-size: .85rem; }
+.sushi-timer-reading { margin: 3px 0 5px; }
+.sushi-timer-reading strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.sushi-timer-reading small { font-size: .8rem; }
+.sushi-timer progress { display: block; width: 100%; accent-color: currentColor; }
 .interference-lab .wave-lab-controls button[aria-pressed="true"] {
   background: #24596d;
   border-color: #24596d;
@@ -326,3 +357,114 @@
   gap: 6px 18px;
 }
 .interference-equation-pair .katex-display { margin: 8px 0; }
+
+.doppler-source-summary {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #c5dce5;
+}
+
+.doppler-source-summary > h4 {
+  margin: 0 0 1rem;
+  font-size: 1.2em;
+}
+
+.doppler-source-summary > .interference-lab {
+  margin-block: 1.25rem;
+}
+
+.doppler-source-formula {
+  margin-top: 1.25rem;
+  border: 2px solid #739ba8;
+}
+
+.doppler-source-formula > h5 {
+  margin: 0 0 .75rem;
+  font-size: 1.05em;
+}
+
+.doppler-source-formula > p {
+  margin: .75rem 0 0;
+  font-size: .9em;
+}
+
+.roadside-doppler .roadside-doppler-visuals {
+  display: grid;
+  gap: 1rem;
+  margin-inline: auto;
+}
+
+.roadside-doppler-panel > svg {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+}
+
+.roadside-doppler-formula {
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: .65rem .75rem;
+  font-size: clamp(14px, 1.6vw, 21px);
+}
+
+.roadside-doppler-formula > small {
+  font-size: .8em;
+  line-height: 1.45;
+}
+
+.roadside-doppler-formula .katex-display {
+  margin: 1.15em 0 .2em;
+}
+
+.roadside-doppler-panel {
+  min-width: 0;
+  padding: .65rem .75rem;
+  border: 1px solid #c8dde4;
+  border-radius: 14px;
+}
+
+.roadside-doppler-panel > h5 {
+  margin: 0 0 .4rem;
+  font-size: 1em;
+}
+
+.roadside-doppler-panel > .roadside-doppler-component {
+  margin: .35rem 0 0;
+  color: #ad4828;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+.roadside-doppler-component > strong {
+  display: block;
+}
+
+.roadside-doppler {
+  container-type: inline-size;
+}
+
+@container (min-width: 38rem) {
+  .roadside-doppler .roadside-doppler-visuals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .roadside-doppler-visuals > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.interference-loci-settings .interference-range-control {
+  min-width: min(100%, 14rem);
+}
+
+.interference-range-control input {
+  width: 100%;
+  accent-color: #407f9f;
+}
+
+.interference-range-control output {
+  margin-inline-start: .4em;
+  font-variant-numeric: tabular-nums;
+}
