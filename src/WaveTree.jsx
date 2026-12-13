@@ -37,10 +37,10 @@ const maps={
    {key:'speed',ref:[0,1],x:500,y:760,title:'光の速さ',caption:'光が伝わる速さを知る',prereqs:['seeing']},
    {key:'boundary',ref:[0,2],x:500,y:620,title:'反射と屈折',caption:'境界での光の進み方・全反射',prereqs:['speed']},
    {key:'lens',ref:[1,0],x:320,y:470,title:'レンズを通る光',caption:'代表光線から像へ進む',prereqs:['boundary']},
-   {key:'lens-eq',ref:[1,4],x:320,y:275,title:'レンズの式',caption:'物体・像・焦点を結ぶ',prereqs:['lens']},
-   {key:'interference',ref:[2,0],x:680,y:470,title:'光の回折と干渉',caption:'光が波である証拠',prereqs:['boundary']},
-   {key:'grating',ref:[2,1],x:680,y:275,title:'回折格子',caption:'多数の光で干渉を調べる',prereqs:['interference']},
-  ],edges:[['seeing','speed'],['speed','boundary'],['boundary','lens'],['boundary','interference'],['lens','lens-eq'],['lens-eq','goal'],['interference','grating'],['grating','goal']],goalPrereqs:['lens-eq','grating'],levels:[['GOAL',5],['二つのルート',27],['光の境界',61],['基礎',77],['START',91]],
+   {key:'interference',ref:[2,0],x:680,y:470,title:'光の干渉とヤングの実験',caption:'光が波である証拠',prereqs:['boundary']},
+   {key:'grating',ref:[2,2],x:680,y:310,title:'回折格子',caption:'多数の光で干渉を調べる',prereqs:['interference']},
+   {key:'thin-film',ref:[2,3],x:680,y:155,title:'光路長と反射の影響',caption:'薄膜に見える色を説明する',prereqs:['grating']},
+  ],edges:[['seeing','speed'],['speed','boundary'],['boundary','lens'],['boundary','interference'],['lens','goal'],['interference','grating'],['grating','thin-film'],['thin-film','goal']],goalPrereqs:['lens','thin-film'],levels:[['GOAL',5],['二つのルート',27],['光の境界',61],['基礎',77],['START',91]],
   related:[
    {title:'光の性質を深掘り',caption:'色・振動方向・大気中での見え方',items:[
     {ref:[0,3],prereqs:['boundary'],caption:'白色光を波長ごとに分ける'},
@@ -50,14 +50,14 @@ const maps={
    {title:'レンズと鏡の像',caption:'作図から写像公式までをつなぐ',items:[
     {ref:[1,1],prereqs:['lens'],caption:'実像と虚像を作図する'},
     {ref:[1,2],prereqs:['lens'],caption:'凹レンズの虚像を捉える'},
-    {ref:[1,3],prereqs:['lens-eq'],caption:'顕微鏡・望遠鏡へ応用する'},
-    {ref:[1,5],prereqs:['boundary'],caption:'鏡での代表光線を追う'},
-    {ref:[1,6],prereqs:['boundary'],caption:'凹面鏡・凸面鏡の像を作図する'},
-    {ref:[1,7],prereqs:['boundary'],caption:'球面鏡の像を式で求める'},
+    {ref:[1,3],prereqs:['lens'],caption:'顕微鏡・望遠鏡へ応用する'},
+    {ref:[1,4],prereqs:['boundary'],caption:'鏡での代表光線を追う'},
+    {ref:[1,5],prereqs:['boundary'],caption:'凹面鏡・凸面鏡の像を作図する'},
+    {ref:[1,6],prereqs:['boundary'],caption:'球面鏡の像を式で求める'},
    ]},
    {title:'干渉の応用',caption:'光路差と位相差を現実の模様へ',items:[
-    {ref:[2,2],prereqs:['interference'],caption:'膜の表裏から来る光を重ねる'},
-    {ref:[2,3],prereqs:['interference'],caption:'空気層の厚さを縞から読む'},
+    {ref:[2,1],prereqs:['interference'],caption:'近似式から光路差と縞の間隔を求める'},
+    {ref:[2,4],prereqs:['interference'],caption:'空気層の厚さを縞から読む'},
    ]},
   ]
  }

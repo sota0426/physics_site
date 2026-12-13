@@ -246,7 +246,7 @@ function RefractionHistory(){
     <p>媒質によって光の速さが変わると、波面の進み方と光線の向きが変わる。</p>
     <div className="snell-law-simple">
      <strong>スネルの法則</strong>
-     <MathFormula expression="\frac{\sin i}{\sin r}=\frac{v_1}{v_2}=\frac{n_2}{n_1}" display/>
+     <MathFormula expression="\frac{\sin i}{\sin r}=\frac{v_1}{v_2}" display/>
      <div><span><b>入射角 <MathFormula expression="i"/></b>入射光と法線の間の角</span><span><b>屈折角 <MathFormula expression="r"/></b>屈折光と法線の間の角</span></div>
      <p>同じ二つの媒質なら、入射角と屈折角の正弦の比は一定になる。</p>
     </div>
@@ -258,7 +258,14 @@ function RefractionHistory(){
 }
 
 function RefractiveIndexBoard(){
- return <section className="refractive-index-board"><header><Gauge size={28}/><div><span>REFRACTIVE INDEX</span><h4>絶対屈折率と相対屈折率を、基準の違いから理解する</h4></div></header><div className="index-main"><div><small>真空を共通の基準にする</small><b className="index-kind">絶対屈折率</b><MathFormula expression="n=c/v" display/><p><MathFormula expression="c"/>：真空中の光速　／　<MathFormula expression="v"/>：媒質中の光速</p></div><MoveRight/><div><small>媒質1と媒質2を直接比べる</small><b className="index-kind">媒質1に対する媒質2の相対屈折率</b><MathFormula expression="n_{12}=v_1/v_2=n_2/n_1" display/><p><MathFormula expression="n_{12}"/> が大きいほど、媒質2では媒質1よりゆっくり進む。</p></div></div><MediaSpeedLab/><div className="relative-index-pairs"><article><span>真空（媒質1）→ ガラス（媒質2）</span><MathFormula expression="n_{12}=c/v_2=1.50" display/></article><article><span>ガラス（媒質2）→ 水（媒質3）</span><MathFormula expression="n_{23}=v_2/v_3=\frac{1.33}{1.50}≈0.89" display/></article></div><div className="relative-index-example"><span>相対屈折率が表すこと</span><MathFormula expression="n_{12}=v_1/v_2=n_2/n_1" display/><p>真空を毎回基準にしなくても、境界の前後で速さが何倍変わったかを直接表せる。</p></div><footer><strong>境界を越えても振動数 <MathFormula expression="f"/> は変わらない。</strong><span>したがって <MathFormula expression="v=fλ"/> より、速さが小さくなると波長も短くなる。</span></footer></section>;
+ return <section className="refractive-index-board">
+  <header><Gauge size={28}/><div><span>REFRACTIVE INDEX</span><h4>媒質1に対する媒質2の相対屈折率</h4></div></header>
+  <div className="relative-index-example">
+   <MathFormula expression="n_{12}=\frac{v_1}{v_2}" display/>
+   <p>媒質1での速さを <MathFormula expression="v_1"/>、媒質2での速さを <MathFormula expression="v_2"/> とする。</p>
+  </div>
+  <MediaSpeedLab/>
+ </section>;
 }
 
 function MediaSpeedLab(){
@@ -271,7 +278,7 @@ function BoundaryLab(){
  const restart=()=>{setResetKey(value=>value+1);setRunning(true)};
  const selectMode=value=>{setMode(value);restart()};
  const changeMedium=value=>{setN2(value);restart()};
- return <section className="wavefront-lab boundary-lab"><header><div><span>REFLECTION & REFRACTION</span><b>連続する波面が、境界へ着いた部分から向きを変える</b></div></header><div className="boundary-toolbar"><div className="boundary-actions"><nav className="boundary-mode segmented" aria-label="境界で起こる現象"><button type="button" className={mode==='refraction'?'selected':''} onClick={()=>selectMode('refraction')}>屈折</button><button type="button" className={mode==='reflection'?'selected':''} onClick={()=>selectMode('reflection')}>反射</button></nav><button className="boundary-play" type="button" onClick={()=>setRunning(value=>!value)}>{running?<Pause size={17}/>:<Play size={17}/>} {running?'一時停止':'再生'}</button></div><label className={mode==='reflection'?'is-disabled':''}>媒質2<select value={n2} disabled={mode==='reflection'} onChange={event=>changeMedium(Number(event.target.value))}><option value="1.33">水 n=1.33</option><option value="1.5">ガラス n=1.50</option><option value="2">高屈折率 n=2.00</option></select></label><div className="boundary-angle-pair"><div><span>入射角</span><b>50°</b></div><div><span>{mode==='reflection'?'反射角':'屈折角'}</span><b>{mode==='reflection'?angle:refraction.toFixed(1)}°</b></div></div></div><MotionCanvas kind="boundary" running={running} speed={fixedSpeed} resetKey={resetKey} state={state} label={`境界へ連続して到着し、${mode==='reflection'?'反射':'屈折'}する複数の波面`} height={390} mobileHeight={430}/><footer className={`boundary-laws ${mode}`}><article className={mode==='reflection'?'active':''}><small>反射の法則</small><div className="boundary-law-formulas"><MathFormula expression="i=i'" display/></div><p>入射角 ＝ 反射角</p></article><article className={mode==='refraction'?'active':''}><small>スネルの法則</small><div className="boundary-law-formulas snell"><MathFormula expression="\frac{\sin i}{\sin r}=\frac{v_1}{v_2}=\frac{n_2}{n_1}" display/><span>変形すると</span><MathFormula expression="n_1\sin i=n_2\sin r" display/></div><p>速さ・屈折率・角度の関係</p></article></footer></section>;
+ return <section className="wavefront-lab boundary-lab"><header><div><span>REFLECTION & REFRACTION</span><b>連続する波面が、境界へ着いた部分から向きを変える</b></div></header><div className="boundary-toolbar"><div className="boundary-actions"><nav className="boundary-mode segmented" aria-label="境界で起こる現象"><button type="button" className={mode==='refraction'?'selected':''} onClick={()=>selectMode('refraction')}>屈折</button><button type="button" className={mode==='reflection'?'selected':''} onClick={()=>selectMode('reflection')}>反射</button></nav><button className="boundary-play" type="button" onClick={()=>setRunning(value=>!value)}>{running?<Pause size={17}/>:<Play size={17}/>} {running?'一時停止':'再生'}</button></div><label className={mode==='reflection'?'is-disabled':''}>媒質2<select value={n2} disabled={mode==='reflection'} onChange={event=>changeMedium(Number(event.target.value))}><option value="1.33">水 n=1.33</option><option value="1.5">ガラス n=1.50</option><option value="2">高屈折率 n=2.00</option></select></label><div className="boundary-angle-pair"><div><span>入射角</span><b>50°</b></div><div><span>{mode==='reflection'?'反射角':'屈折角'}</span><b>{mode==='reflection'?angle:refraction.toFixed(1)}°</b></div></div></div><MotionCanvas kind="boundary" running={running} speed={fixedSpeed} resetKey={resetKey} state={state} label={`境界へ連続して到着し、${mode==='reflection'?'反射':'屈折'}する複数の波面`} height={390} mobileHeight={430}/><footer className={`boundary-laws ${mode}`}><article className={mode==='reflection'?'active':''}><small>反射の法則</small><div className="boundary-law-formulas"><MathFormula expression="i=i'" display/></div><p>入射角 ＝ 反射角</p></article><article className={mode==='refraction'?'active':''}><small>スネルの法則</small><div className="boundary-law-formulas snell"><MathFormula expression="\frac{\sin i}{\sin r}=\frac{v_1}{v_2}" display/></div><p>角度と速さの関係</p></article></footer></section>;
 }
 
 function DiffractionLab(){
@@ -294,61 +301,43 @@ export default function WavefrontRaysLesson(){
  ['owl','そのとおり。これが「粒子」と「波」の大きな違いだ。']];
 
  const wavefrontTurns=[['owl','まずは池へ石を投げた場面を想像しろ。水面に丸い輪がいくつも広がっていくだろう。あの輪は、波の山が並んでいる場所で、実際に目で追うことができる。これが「波面」だ。'],['ryota','池に見える丸い輪そのものが、波面なんだ。'],['owl','そうだ。正確には、同じ位相で振動している点をつないだ線や面を波面という。水面波では、同じ瞬間の山をつないだ輪が分かりやすい例だ。'],['ryota','でも、輪を何本も描いて波全体を追うのは大変そうだね。'],['owl','そこで、波面の進む向きだけを一本の矢印で表す。これが「射線」だ。射線は実際に水面に描かれている線ではなく、人間が波の向きを扱いやすくするために考えた表し方だ。'],['ryota','実際に見える波面を、分かりやすい矢印に置き換えたわけか。'],['owl','その通り。射線は必ず波面に対して垂直になることを覚えておこう。下のアニメーションで、青い波面が動く向きと、オレンジの射線が一致することを確かめよう。']];
- const indexHistoryTurns=[['owl','まずは光の屈折から始めよう。光は真空中では秒速約30万kmで進む。水やガラスなどの中では、それより遅く進む。'],['ryota','昔の人は、光の速さが変わると分かって屈折の法則を作ったの？'],['owl','いや。先に分かったのは曲がり方の規則だ。入射角 [[i]] と屈折角 [[r]] を測ると、同じ二つの媒質なら [[sin i/sin r]] が一定になる。これがスネルの法則だ。つまり、光の正体が分からなくても、角度の法則は実験から見つけられた。'],['ryota','いや、sinとか急に出てきてもらっても困るんだけど。まあ、曲がる角度は計算できたけど、どうしてその式になるのかは分からなかったってこと？'],['owl','そうだ。そこで、光を波だと仮定し、物質によって進む速さが変わると考えると、屈折の法則を説明できたってわけだ。'],['ryota','光が波だと最初から知っていたのではなく、波のモデルで説明してみたら、実験で見つかっていた法則とうまく一致したんだね。'],['owl','そこが大切だ。物理学では、まず現象を観察し、それを説明するモデルを作り、モデルから導いた結果が実験と一致するか確かめる。屈折と波面は、その流れがよく見える題材なんだ。']];
+ const indexHistoryTurns=[
+  ['owl','先に見つかったのは、光が曲がる角度の規則だ。同じ二つの媒質なら、入射角と屈折角の正弦の比は一定になる。'],
+  ['ryota','角度は計算できても、なんで曲がるかは謎だったの？'],
+  ['owl','そう。光を波として考えると、斜めに入る波面の片側が先に速さを変える。だから波面の向きが変わるんだ。'],
+ ];
+ const indexDefinitionTurns=[
+  ['owl','この速さの比に名前を付けたものが、相対屈折率だ。媒質1から媒質2へ進むときは、入る前の速さを入った後の速さで割る。'],
+  ['ryota','たとえば、向こう側で速さが半分になるなら？'],
+  ['owl','そのときの相対屈折率は2だ。どちらの媒質を基準にするかも大事だぞ。'],
+ ];
+ const indexWavelengthTurns=[
+  ['ryota','速さが変わると、波の山が来るリズムも変わるの？'],
+  ['owl','境界に山が一つ届くたびに、向こう側へ山が一つ進む。だから前後で振動数 [[f]] は同じだ。'],
+  ['ryota','同じリズムなら、遅いほうは山の間が詰まるね。'],
+  ['owl','そう。[[v=f\\lambda]] だから、振動数が同じなら速さの比と波長の比は等しい。スネルの法則は、その比を光が曲がる角度にも結びつけているぞ。'],
+ ];
 
-
-
-const indexDefinitionTurns = [
-  ['ryota','なるほど。それを波面で見ると、どうして進む向きまで曲がるの？'],
-
-  ['owl','斜めに入る波面では、片側が先に新しい媒質へ入る。その部分だけ先に速さが変わるので、波面の向きが変わる。これが屈折の仕組みだ。'],
-
-  ['ryota','なるほど！　光の速さが変わるから波面が曲がるんだね。でも、水やガラスでどれくらい速さが変わるのか、数字で表せないの？'],
-
-  ['owl','もちろんだ。そこで使うのが「屈折率」という数だ。まずは光の場合から考えよう。光には真空中の速さという共通の基準がある。'],
-
-  ['ryota','それ、知ってるぜ。真空中では秒速約30万kmで進むんだよね。すごい？'],
-
-  ['owl','すごくない、当たり前だ。それで、その真空中の光の速さを基準にして、物質中でどれくらい遅くなるかを表す数を「絶対屈折率」という。'],
-
-  ['ryota','絶対屈折率か。どうやって求めるの？'],
-
-  ['owl','真空中の光の速さを [[c]]、物質中の光の速さを [[v]] とすると、絶対屈折率は [[n=c/v]] と定義する。例えば、水の絶対屈折率は約1.33、ガラスは約1.5だ。'],
-
-  ['ryota','てかさ、「屈折率」っていう名前なのにどうして光の速さで定義してるの？　名前と定義が合ってなくて、なんか気持ち悪いね。'],
-
-
-
-  ['owl','いい指摘だ。もともと屈折率は、光の曲がり方を表すための数だったんだ。しかしその後、研究が進むと、その数が光の速さの比と一致することが分かった。速さの比なら、光が曲がらずにまっすぐ進む場合でも定義できる。だから今では速さの比で表すのが一般的だが、名前は「屈折率」のまま残っているんだ。'],
-
-  ['ryota','ふうん、まあよくあるやつね。それで、水の屈折率が1.33ってどういう意味なの？'],
-
-  ['owl','式を [[v=c/n]] と変形してみろ。水中の光の速さは、真空中の約 [[1/1.33]] 倍、つまり約75％になるという意味だ。絶対屈折率が大きいほど、光は遅く進む。'],
-
-  ['ryota','なるほど。真空を基準にすれば、水やガラスの中での光の速さを比べられるんだね。じゃあ、水面の波にも絶対屈折率ってあるの？'],
-
-  ['owl','いや、水面波には光の真空中の速さのような共通の基準がない。水面波は水がなければ伝わらないからな。そこで、二つの場所での波の速さを直接比べるんだ。'],
-
-  ['ryota','例えば、深い場所と浅い場所での波の速さを比べるってこと？'],
-
-  ['owl','その通り。境界に入る前の速さを [[v_1]]、入った後の速さを [[v_2]] とすると、相対屈折率は [[n_{12}=v_1/v_2]] と定義する。これは水面波にも光にも使える考え方だ。'],
-
-  ['ryota','なるほど！　絶対屈折率は真空と比べて、相対屈折率は二つの場所で比べるんだね。'],
-
-  ['owl','そうだ。さらに光の場合は、二つの絶対屈折率から相対屈折率も求められる。媒質1と媒質2の絶対屈折率をそれぞれ [[n_1]]、[[n_2]] とすると、[[n_{12}=n_2/n_1]] となる。'],
-
-  ['ryota','ふうん。（なんだか面倒くさくなってきたな）'],
-
-  ['owl','相対屈折率は、先ほどのスネルの法則に出てきた [[sin i/sin r]] と一致する。つまり [[sin i/sin r=v_1/v_2=n_2/n_1]] という関係が成り立つんだ。'],
-
-  ['ryota','お、それは最初に出てきた角度の法則だ。光の曲がる角度と速さの違いが、一つの式でつながった。'],
-
-  ['owl','そういうことだ。最初は実験から見つかった角度の規則が、波の速さという考え方によって説明できるようになった。これが屈折率を学ぶ意味なんだ。']
-];
-
-
- const boundaryTurns=[['ryota','境界に来た波は、全部が曲がって先へ進むの？'],['owl','一部は元の媒質へ戻り、一部は次の媒質へ進む。戻るのが反射、速さを変えて進むのが屈折だ。下のアニメーションでは両方を同時に描くぞ。'],['ryota','反射する波も、速さが変わったから向きが変わるの？'],['owl','そこは区別しろ。反射波は同じ媒質へ戻るので速さも波長も同じだ。屈折波だけが別の媒質へ入り、速さと波長を変える。振動数はどちらも波源が決めたまま変わらない。']];
+ const boundaryTurns=[['ryota','境界に来た波は、全部が曲がって先へ進むの？'],['owl','一部は元の媒質へ戻り、一部は次の媒質へ進む。戻るのが反射、速さを変えて進むのが屈折だ。下のアニメーションでは両方を同時に描くぞ。'],['ryota','反射する波は速さとか変わらないよね？'],['owl','その通りだ。反射波は同じ媒質へ戻るので速さも波長も同じだ。屈折波だけが別の媒質へ入り、速さと波長を変える。振動数はどちらも波源が決めたまま変わらない。']];
  const diffractionTurns=[['ryota','射線だけで考えると、すき間を通った波はそのまま真っすぐ進みそうだね。'],['owl','しかし実際には、すき間の各点から生じた波が重なり、すき間の端の向こうへも回り込む。これが回折だ。回り込み方を決めるのは、すき間幅 [[a]] と波長 [[λ]] の比だ。'],['ryota','「狭い」「広い」って、何と比べているの？'],['owl','波長と比べる。[[a]] が [[λ]] と同じくらいなら、すき間全体が一つの波源のようになり、波面は半円状に大きく広がる。'],['ryota','すき間が波長より広ければ、全部が半円になるわけではないの？'],['owl','ならない。中央の波面は平面のまま直進し、上下の端に近い部分だけが少し曲がって影の側へ回り込む。二つを切り替えて比べてみろ。']];
  const interferenceTurns=[['ryota','「干渉」って、波の重ね合わせの原理のことでしょ？　前に定在波で出てきた気がする。'],['owl','そのとおり。その中でも定在波は、干渉が動いて見える好例だ。同じ振幅・振動数の波が反対向きに進み、各地点で変位を足し合わせると、進まない波形ができる。それを定在波という。'],['ryota','波が止まったのではなく、二つの進行波が動き続けた結果なんだね。あれは間違いなく「定在波」って感じだ。'],['owl','強め合う場所（腹）と打ち消し合う場所（節）が固定される。二つの波と合成波を同時に動かして確かめよう。']];
- return <section className="wavefront-page"><header className="wavefront-hero"><span>WAVEFRONTS & RAYS</span><h2>波面を使って、光の正体を追う。</h2></header><HistoricalOpticsHero/><section className="wavefront-step"><StepHeader number="1" kicker="THE QUESTION OF LIGHT" title="光は粒子か、波か">屈折の公式は見つかった。しかし、なぜ曲がるのか、光とは何かは分からなかった。</StepHeader><Dialogue turns={intro}/><ParticleWaveComparisonLab/><OpticsResearchFlow/></section><section className="wavefront-step alternate"><StepHeader number="2" kicker="WAVEFRONT & RAY" title="波面と射線で、波の進み方を追う">目で追える波面と、その進む向きを表す射線を対応させる。</StepHeader><Dialogue turns={wavefrontTurns}/><WavefrontLab/></section><section className="wavefront-step"><StepHeader number="3" kicker="REFRACTIVE INDEX" title="屈折率は、媒質中の速さを教える">曲がり方を測る法則が、波の速さを比べる数へつながった。</StepHeader><RefractionEverydayHero/><Dialogue turns={indexHistoryTurns}/><RefractionHistory/><Dialogue turns={indexDefinitionTurns}/><RefractiveIndexBoard/></section><section className="wavefront-step alternate"><StepHeader number="4" kicker="AT A BOUNDARY" title="反射は戻り、屈折は速さを変えて進む">境界へ斜めに到達する波面を動かして比べる。</StepHeader><Dialogue turns={boundaryTurns}/><BoundaryLab/></section><section className="wavefront-step"><StepHeader number="5" kicker="AROUND AN EDGE" title="回折――波は、すき間の先へ回り込む">すき間と波長の比で、広がり方が変わる。</StepHeader><Dialogue turns={diffractionTurns}/><DiffractionLab/></section><section className="wavefront-step alternate"><StepHeader number="6" kicker="SUPERPOSITION" title="干渉――二つの波が、同じ場所で足し合わされる">二つの進行波から定在波が生まれる過程を見る。</StepHeader><Dialogue turns={interferenceTurns}/><InterferenceLab/></section><div className="wavefront-takeaway"><Waves size={29}/><div><small>四つの現象を、波面でつなぐ</small><strong>反射は戻る。屈折は速さが変わる。回折は広がる。干渉は重なる。</strong></div></div></section>;
+ return <section className="wavefront-page"><header className="wavefront-hero"><span>WAVEFRONTS & RAYS</span><h2>波面を使って、光の正体を追う。</h2></header><HistoricalOpticsHero/><section className="wavefront-step"><StepHeader number="1" kicker="THE QUESTION OF LIGHT" title="光は粒子か、波か">屈折の公式は見つかった。しかし、なぜ曲がるのか、光とは何かは分からなかった。</StepHeader><Dialogue turns={intro}/><ParticleWaveComparisonLab/><OpticsResearchFlow/></section><section className="wavefront-step alternate"><StepHeader number="2" kicker="WAVEFRONT & RAY" title="波面と射線で、波の進み方を追う">目で追える波面と、その進む向きを表す射線を対応させる。</StepHeader><Dialogue turns={wavefrontTurns}/><WavefrontLab/></section><section className="wavefront-step"><StepHeader number="3" kicker="REFRACTIVE INDEX" title="屈折率は、媒質中の速さを教える">曲がり方を測る法則が、波の速さを比べる数へつながった。</StepHeader><RefractionEverydayHero/>
+      <section>
+        <h4>光が曲がる角度と波面</h4>
+        <Dialogue turns={indexHistoryTurns}/>
+        <RefractionHistory/>
+      </section>
+      <section>
+        <h4>振動数は同じ、波長は変わる</h4>
+        <Dialogue turns={indexWavelengthTurns}/>
+        <div className="snell-law-simple">
+          <strong>スネルの法則（まとめ）</strong>
+          <MathFormula expression="\frac{\sin i}{\sin r}=\frac{v_1}{v_2}=\frac{\lambda_1}{\lambda_2}" display/>
+        </div>
+      </section>
+      <section>
+        <h4>速さの比で表す相対屈折率</h4>
+        <Dialogue turns={indexDefinitionTurns}/>
+        <RefractiveIndexBoard/>
+      </section></section><section className="wavefront-step alternate"><StepHeader number="4" kicker="AT A BOUNDARY" title="反射は戻り、屈折は速さを変えて進む">境界へ斜めに到達する波面を動かして比べる。</StepHeader><Dialogue turns={boundaryTurns}/><BoundaryLab/></section><section className="wavefront-step"><StepHeader number="5" kicker="AROUND AN EDGE" title="回折――波は、すき間の先へ回り込む">すき間と波長の比で、広がり方が変わる。</StepHeader><Dialogue turns={diffractionTurns}/><DiffractionLab/></section><section className="wavefront-step alternate"><StepHeader number="6" kicker="SUPERPOSITION" title="干渉――二つの波が、同じ場所で足し合わされる">二つの進行波から定在波が生まれる過程を見る。</StepHeader><Dialogue turns={interferenceTurns}/><InterferenceLab/></section><div className="wavefront-takeaway"><Waves size={29}/><div><small>四つの現象を、波面でつなぐ</small><strong>反射は戻る。屈折は速さが変わる。回折は広がる。干渉は重なる。</strong></div></div></section>;
 }

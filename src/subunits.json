@@ -1061,18 +1061,6 @@
         "origin": "syllabus"
       },
       {
-        "id": "part-3-chapter-3-section-2-lesson-24-E",
-        "label": "E",
-        "title": "レンズの式",
-        "sourceLesson": "レンズと鏡",
-        "sourceGroup": 24,
-        "sourcePage": 9,
-        "goals": [
-          "レンズについて、レンズから物体までの距離と焦点距離、レンズから像までの距離との関係について理解し、レンズの式や倍率について理解する。"
-        ],
-        "origin": "syllabus"
-      },
-      {
         "id": "part-3-chapter-3-section-2-lesson-24-F",
         "label": "F",
         "title": "平面鏡と球面鏡",
@@ -1113,7 +1101,7 @@
       {
         "id": "part-3-chapter-3-section-3-lesson-23-A",
         "label": "A",
-        "title": "光の回折と干渉",
+        "title": "光の干渉とヤングの実験",
         "sourceLesson": "光の回折と干渉",
         "sourceGroup": 23,
         "sourcePage": 8,
@@ -1123,6 +1111,18 @@
           "実験結果を通して、光が回折・干渉していることを確認する。"
         ],
         "origin": "syllabus"
+      },
+      {
+        "id": "part-3-chapter-3-section-3-lesson-23-A2",
+        "label": "A2",
+        "title": "ヤングの実験の導出",
+        "sourceLesson": "光の回折と干渉",
+        "sourceGroup": 23,
+        "sourcePage": 8,
+        "goals": [
+          "二つの直角三角形から光路の長さを書き、近似式を使って光路差と縞の間隔を求める。"
+        ],
+        "origin": "supplement"
       },
       {
         "id": "part-3-chapter-3-section-3-lesson-23-B",
@@ -1140,7 +1140,7 @@
       {
         "id": "part-3-chapter-3-section-3-lesson-23-C",
         "label": "C",
-        "title": "薄膜による干渉",
+        "title": "光路長と反射の影響",
         "sourceLesson": "光の回折と干渉",
         "sourceGroup": 23,
         "sourcePage": 8,
